@@ -452,13 +452,13 @@ async def test_insertion(test_handler, protein_insertion, protein_insertion2):
     assert resp.warnings == []
 
     # Frameshift insertions are not supported in VRS, so no VRS object is returned
-    # positive strand (CA645561585)
+    # positive strand. Synthetic 1 bp insertion derived from CA645561585 (6 bp)
     resp = await test_handler.gnomad_vcf_to_protein("7-55181319-C-CG")
     assert not resp.variation
     assert resp.gene_context
     assert resp.warnings == ["Frameshift variants are currently not supported"]
 
-    # negative strand (CA860540)
+    # negative strand. Synthetic 1 bp insertion derived from CA860540 (3 bp)
     resp = await test_handler.gnomad_vcf_to_protein("1-53327836-A-AG")
     assert not resp.variation
     assert resp.gene_context
@@ -499,13 +499,17 @@ async def test_deletion(
     assert resp.gene_context
     assert resp.warnings == []
 
-    # Reading Frame 1, Negative Strand (CA521012075)
+    # Reading Frame 1, Negative Strand. Synthetic deletion derived from CA521012075,
+    # shifted to exercise this reading frame. Same protein consequence (one Glu
+    # removed from a poly-Glu run)
     resp = await test_handler.gnomad_vcf_to_protein("1-1708850-TCCT-T")
     assertion_checks(resp, cdk11a_e314del)
     assert resp.gene_context
     assert resp.warnings == []
 
-    # Reading Frame 2, Positive Strand (CA175996)
+    # Reading Frame 2, Positive Strand. Synthetic deletion derived from CA175996,
+    # shifted 1 bp to exercise this reading frame (this exact deletion is CA180531).
+    # Same protein consequence (p.Glu746_Ala750del)
     resp = await test_handler.gnomad_vcf_to_protein("7-55174772-GGAATTAAGAGAAGCA-G")
     assertion_checks(resp, egfr_del)
     assert resp.gene_context
@@ -527,7 +531,7 @@ async def test_delins(test_handler, delins_pos, delins_neg):
     assert resp.gene_context
 
     # Frameshift delins is not supported in VRS, so no VRS object is returned
-    # CA645561524, Positive Strand
+    # Positive Strand. Synthetic delins derived from CA645561524 (ALT CAA -> CA)
     resp = await test_handler.gnomad_vcf_to_protein("7-55174776-TTAAGAGAAGCAACATCT-CA")
     assert not resp.variation
     assert resp.gene_context
