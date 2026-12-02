@@ -18,7 +18,6 @@ from variation.schemas.classification_response_schema import Nomenclature
 from variation.schemas.gnomad_vcf_to_protein_schema import GnomadVcfToProteinService
 from variation.schemas.normalize_response_schema import ServiceMeta
 from variation.schemas.service_schema import ClinVarAssembly
-from variation.schemas.token_response_schema import AltType, GnomadVcfToken
 from variation.schemas.validation_response_schema import ValidationResult
 from variation.tokenize import Tokenize
 from variation.translate import Translate
@@ -32,6 +31,8 @@ if TYPE_CHECKING:
         GenomicRepresentation,
         ProteinAndCdnaRepresentation,
     )
+
+    from variation.schemas.token_response_schema import GnomadVcfToken
 
 
 class GnomadVcfToProteinError(Exception):
@@ -235,40 +236,6 @@ class GnomadVcfToProteinVariation:
         msg = f"{vcf_query} is not a valid gnomAD-VCF query"
         raise GnomadVcfToProteinError(msg)
 
-    @staticmethod
-    def _get_genomic_alt_type(
-        len_g_ref: int, len_g_alt: int, g_ref: str, g_alt: str
-    ) -> AltType:
-        """Get genomic alteration type
-
-        :param len_g_ref: Length of genomic reference sequence, `g_ref`
-        :param len_g_alt: Length of genomic alternate sequence, `g_alt`
-        :param g_ref: Genomic reference sequence
-        :param g_alt: Genomic alternate sequence
-        :return: The type of genomic variant (substitution, deletion, insertion)
-        """
-        if len_g_ref == len_g_alt:
-            num_prefix_matched = _get_char_match_count(
-                len_g_ref, g_ref, g_alt, trim_prefix=True
-            )
-            alt_type = AltType.SUBSTITUTION
-        elif len_g_ref > len_g_alt:
-            num_prefix_matched = _get_char_match_count(
-                len_g_alt, g_ref, g_alt, trim_prefix=True
-            )
-            alt_type = (
-                AltType.DELETION if num_prefix_matched == len_g_alt else AltType.DELINS
-            )
-        else:
-            num_prefix_matched = _get_char_match_count(
-                len_g_ref, g_ref, g_alt, trim_prefix=True
-            )
-            alt_type = (
-                AltType.INSERTION if num_prefix_matched == len_g_ref else AltType.DELINS
-            )
-
-        return alt_type
-
     def _get_codon_aligned_interval(
         self,
         c_start_pos: int,
@@ -311,13 +278,10 @@ class GnomadVcfToProteinVariation:
             genomic_start_ix,
         )
 
+    @staticmethod
     def _get_codon_aligned_alternate_sequence(
-        self,
-        g_ac: str,
         g_input_alt: str,
         len_g_ref: int,
-        g_end_pos: int,
-        alt_type: AltType,
         genomic_start_ix: int,
         strand: Strand,
         codon_aligned_ref_seq: str,
@@ -330,14 +294,9 @@ class GnomadVcfToProteinVariation:
         apply the alteration to this codon-aligned sequence so translation reflects the
         correct in-frame protein sequence consequence.
 
-        :param g_ac: Genomic RefSeq accession
         :param g_input_alt: Original alteration provided by the input gnomAD-VCF
         :param len_g_ref: Length of genomic reference sequence provided by the input
             gnomAD-VCF
-        :param g_end_pos: Genomic end position of the codon-aligned interval
-            (residue coordinates).
-        :param alt_type: The type of alteration (substitution, deletion, insertion,
-            delins)
         :param genomic_start_ix: The start index for the original genomic start position
             within `codon_aligned_ref_seq`
         :param strand: Strand
@@ -367,35 +326,8 @@ class GnomadVcfToProteinVariation:
         # Keep the sequence before the change, apply the alternate sequence (change),
         # and append the remaining sequence.
         prefix = codon_aligned_ref_seq[:genomic_start_ix]
-
-        if alt_type == AltType.DELETION:
-            suffix = codon_aligned_ref_seq[genomic_start_ix + len_g_ref :]
-            alt = prefix + input_alt + suffix
-        else:
-            if alt_type == AltType.SUBSTITUTION:
-                suffix = codon_aligned_ref_seq[genomic_start_ix + len_g_ref :]
-            else:
-                suffix = codon_aligned_ref_seq[
-                    len(codon_aligned_ref_seq) - genomic_start_ix :
-                ]
-
-            alt = prefix + input_alt + suffix
-
-            # Get the entire inserted sequence to ensure resulting DNA sequence length
-            # is codon-aligned.
-            # This needs to be a factor of 3 since
-            # DNA (3 nucleotides) -> RNA (3 nucleotides) -> Protein (1 amino acid).
-            # DO NOT do this for insertions because we only want the provided insertion
-            # sequence
-            if alt_type != AltType.INSERTION:
-                remainder = len(alt) % 3
-                if remainder:
-                    tmp_g_end_pos = g_end_pos + (3 - remainder)
-                    tmp_ref, _ = self.seqrepo_access.get_reference_sequence(
-                        g_ac, g_end_pos, tmp_g_end_pos
-                    )
-                    alt += tmp_ref
-        return alt
+        suffix = codon_aligned_ref_seq[genomic_start_ix + len_g_ref :]
+        return prefix + input_alt + suffix
 
     @staticmethod
     def _dna_to_aa(dna_seq: str, strand: Strand) -> str:
@@ -504,6 +436,9 @@ class GnomadVcfToProteinVariation:
         Genomic variant -> cDNA variant -> protein variant
         If `input_assembly` is GRCh37, will attempt to liftover to GRCh38
 
+        Frameshift variants are not supported in VRS. For these, no variation is
+        returned and a warning is added.
+
         :param vcf_query: gnomAD-VCF expression of the form `chr-pos-ref-alt`. For
             example, `7-140753336-A-T`. gnomAD-VCF uses 1-based inclusive coordinates.
         :param input_assembly: Assembly used for `vcf_query`. If not provided, will try
@@ -566,16 +501,10 @@ class GnomadVcfToProteinVariation:
             g_start_pos = grch38_rep.pos[0] + 1  # Change back to residue
 
         len_g_ref = len(g_ref)
-        len_g_alt = len(g_alt)
 
         # Compute 1-based inclusive end position from reference sequence length
         # We subtract 1 because start already counts as the first base
         g_end_pos = g_start_pos + len_g_ref - 1
-
-        # Determine the type of genomic alteration (or change) for `vcf_query`
-        alt_type: AltType = self._get_genomic_alt_type(
-            len_g_ref, len_g_alt, g_ref, g_alt
-        )
 
         # Given genomic data, get associated cDNA and protein consequences
         p_c_data: (
@@ -652,35 +581,41 @@ class GnomadVcfToProteinVariation:
 
         # Get genomic altered sequence within a codon-aligned interval
         codon_aligned_alt = self._get_codon_aligned_alternate_sequence(
-            g_ac,
             g_alt,
             len_g_ref,
-            codon_aligned_interval_end,
-            alt_type,
             genomic_start_ix,
             strand,
             codon_aligned_ref_seq,
         )
 
-        # DNA -> RNA -> Protein (1 AA)
-        aa_ref = self._dna_to_aa(codon_aligned_ref_seq, strand)
-        aa_alt = self._dna_to_aa(codon_aligned_alt, strand)
+        # VRS has no representation for a frameshift variant.
+        # `codon_aligned_ref_seq` is always a whole number of codons, so the altered
+        # sequence is only a whole number of codons if the indel length is a multiple
+        # of 3. Otherwise the reading frame shifts.
+        if len(codon_aligned_alt) % 3 != 0:
+            warnings.append("Frameshift variants are currently not supported")
+        else:
+            # DNA -> RNA -> Protein (1 AA)
+            aa_ref = self._dna_to_aa(codon_aligned_ref_seq, strand)
+            aa_alt = self._dna_to_aa(codon_aligned_alt, strand)
 
-        # Trim AA prefixes / suffixes and update the protein start position accordingly
-        # NOTE: These are inter-residue coordinates
-        aa_start_pos, aa_end_pos = p_data.pos
-        aa_ref, aa_alt, aa_start_pos = _trim_prefix_or_suffix(
-            aa_ref, aa_alt, aa_start_pos=aa_start_pos, trim_prefix=True
-        )
-        aa_ref, aa_alt, _ = _trim_prefix_or_suffix(aa_ref, aa_alt, trim_prefix=False)
-
-        # Construct the protein consequence (VRS Allele)
-        try:
-            variation = self._get_protein_representation(
-                p_ga4gh_seq_id, p_ac, aa_start_pos, aa_end_pos, aa_alt
+            # Trim AA prefixes / suffixes and update the protein start position accordingly
+            # NOTE: These are inter-residue coordinates
+            aa_start_pos, aa_end_pos = p_data.pos
+            aa_ref, aa_alt, aa_start_pos = _trim_prefix_or_suffix(
+                aa_ref, aa_alt, aa_start_pos=aa_start_pos, trim_prefix=True
             )
-        except GnomadVcfToProteinError as e:
-            warnings.append(str(e))
+            aa_ref, aa_alt, _ = _trim_prefix_or_suffix(
+                aa_ref, aa_alt, trim_prefix=False
+            )
+
+            # Construct the protein consequence (VRS Allele)
+            try:
+                variation = self._get_protein_representation(
+                    p_ga4gh_seq_id, p_ac, aa_start_pos, aa_end_pos, aa_alt
+                )
+            except GnomadVcfToProteinError as e:
+                warnings.append(str(e))
 
         if p_data.gene and c_data.gene and p_data.gene != c_data.gene:
             warnings.append(
