@@ -28,7 +28,8 @@ from variation.classifiers import (
 )
 from variation.classifiers.classifier import Classifier
 from variation.schemas.classification_response_schema import Classification
-from variation.schemas.token_response_schema import Token, TokenType
+from variation.schemas.token_response_schema import TokenType
+from variation.tokenize import TermTokens
 
 
 class Classify:
@@ -41,8 +42,9 @@ class Classify:
         ProteinSubstitutionClassifier(),
         ProteinStopGainClassifier(),
         ProteinReferenceAgreeClassifier(),
-        CdnaSubstitutionClassifier(),
+        # A substitution with no c. or g. prefix is read as genomic before cDNA
         GenomicSubstitutionClassifier(),
+        CdnaSubstitutionClassifier(),
         CdnaReferenceAgreeClassifier(),
         GenomicReferenceAgreeClassifier(),
         ProteinDelInsClassifier(),
@@ -60,27 +62,28 @@ class Classify:
         AmplificationClassifier(),
     ]
 
-    def perform(self, tokens: list[Token]) -> Classification | None:
-        """Classify a list of tokens.
+    def perform(self, tokens: list[TermTokens]) -> Classification | None:
+        """Classify the tokens found for each term in a query.
 
-        :param tokens: List of tokens found
-        :return: Classification for a list of tokens if found
+        A term can be read as more than one token. Each classifier selects the tokens
+        that fit it, and the first classifier in `classifiers` that can do so wins.
+
+        :param tokens: The tokens found for each term
+        :return: Classification for the tokens if found
         """
         classification = None
 
         if len(tokens) == 1:
-            token_type = tokens[0].token_type
-
-            if token_type == TokenType.HGVS:
-                classification = self.hgvs_classifier.match(tokens[0])
-            elif token_type == TokenType.GNOMAD_VCF:
-                classification = self.gnomad_vcf_classifier.match(tokens[0])
+            if token := tokens[0].get(TokenType.HGVS):
+                classification = self.hgvs_classifier.match(token)
+            elif token := tokens[0].get(TokenType.GNOMAD_VCF):
+                classification = self.gnomad_vcf_classifier.match(token)
         else:
             for classifier in self.classifiers:
                 # We only do EXACT match candidates
-                can_classify = classifier.can_classify(tokens)
-                if can_classify:
-                    classification = classifier.match(tokens)
+                selected = classifier.select_tokens(tokens)
+                if selected:
+                    classification = classifier.match(selected)
                     if classification:
                         break
 

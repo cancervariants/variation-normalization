@@ -18,7 +18,7 @@ from variation.schemas.normalize_response_schema import (
     ServiceMeta,
 )
 from variation.schemas.service_schema import ClinVarAssembly
-from variation.schemas.token_response_schema import GnomadVcfToken, Token
+from variation.schemas.token_response_schema import TokenType
 from variation.schemas.translation_response_schema import (
     AC_PRIORITY_LABELS,
     TranslationResult,
@@ -26,7 +26,7 @@ from variation.schemas.translation_response_schema import (
 )
 from variation.schemas.validation_response_schema import ValidationSummary
 from variation.to_vrs import ToVRS
-from variation.tokenize import Tokenize
+from variation.tokenize import TermTokens, Tokenize
 from variation.translate import Translate
 from variation.utils import get_vrs_loc_seq, update_warnings_for_no_resp
 from variation.validate import Validate
@@ -109,13 +109,13 @@ class Normalize(ToVRS):
 
     @staticmethod
     def get_hgvs_dup_del_mode(
-        tokens: list[Token],
+        tokens: list[TermTokens],
         hgvs_dup_del_mode: HGVSDupDelModeOption | None = None,
         baseline_copies: int | None = None,
     ) -> tuple[HGVSDupDelModeOption | None, str | None]:
         """Get option to use for hgvs dup del mode
 
-        :param tokens: List of tokens found in an input query
+        :param tokens: The tokens found for each term in an input query
         :param hgvs_dup_del_mode: The hgvs dup del mode option provided in the input
             query. Mode to use for interpreting HGVS duplications and deletions.
             gnomad vcf token will always set to `HGVSDupDelModeOption.ALLELE`.
@@ -124,7 +124,7 @@ class Normalize(ToVRS):
         :return: Tuple containing the hgvs dup del mode option and warnings
         """
         warning = None
-        if len(tokens) == 1 and isinstance(tokens[0], GnomadVcfToken):
+        if len(tokens) == 1 and tokens[0].get(TokenType.GNOMAD_VCF):
             hgvs_dup_del_mode = HGVSDupDelModeOption.ALLELE
         else:
             if not hgvs_dup_del_mode:
