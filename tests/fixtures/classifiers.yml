@@ -6,6 +6,8 @@ protein_substitution:
     - query: NRAS G13V
     - query: NP_004324.2:p.Val600Glu
     - query: NP_065681.1:p.Met918Thr
+    - query: CDK4 R24L
+    - query: B2M M1R
   should_not_match:
     - query: BRAFV600E
     - query: v600z
@@ -46,6 +48,7 @@ genomic_substitution:
   should_match:
     - query: NC_000017.10:g.292T>C
     - query: BRAF V600E g.23T>A
+    - query: BRAF (140453136A>T)
     - query: 7-292-A-C
     - query: chrX-292-A-T
     - query: chromosome10-292-G-A
@@ -230,5 +233,7 @@ amplification:
   should_match:
     - query: BRAF amplification
     - query: braf AMPLIFICATION
+    - query: C1R amplification
+    - query: M1R amplification
   should_not_match:
     - query: gene amplification

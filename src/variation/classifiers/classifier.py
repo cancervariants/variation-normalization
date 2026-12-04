@@ -4,6 +4,7 @@ from abc import ABC, abstractmethod
 
 from variation.schemas.classification_response_schema import Classification
 from variation.schemas.token_response_schema import Token, TokenType
+from variation.tokenize import TermTokens
 
 
 class Classifier(ABC):
@@ -44,17 +45,28 @@ class Classifier(ABC):
 
         return gene_token, cdna_change_token
 
-    def can_classify(self, tokens: list[Token]) -> bool:
-        """Return whether or not a list of tokens can be classified by a given
-        classification
+    def select_tokens(self, tokens: list[TermTokens]) -> list[Token] | None:
+        """Select the token for each term that fits a given classification
 
-        :param tokens: List of tokens found in an input query
-        :return: `True` if a list of tokens matches the tokens needed, where order
-            matters, to represent a given classification. `False`, otherwise.
+        A term can be read as more than one token: ``R24L`` is an alias for the gene
+        RAD17 and also a protein substitution. The token chosen for a term is the one
+        whose type the classification needs in that position.
+
+        :param tokens: The tokens found for each term in an input query
+        :return: A list with one token per term, where order matters, that represents
+            a given classification. `None` if the terms do not fit the classification.
         """
-        token_types = [t.token_type for t in tokens]
-        exact_matches: list[list[TokenType]] = [
-            c for c in self.exact_match_candidates() if token_types == c
-        ]
+        for token_types in self.exact_match_candidates():
+            if len(token_types) != len(tokens):
+                continue
 
-        return len(exact_matches) == 1
+            selected: list[Token] = []
+            for term_tokens, token_type in zip(tokens, token_types, strict=True):
+                token = term_tokens.get(token_type)
+                if token is None:
+                    break
+                selected.append(token)
+            else:
+                return selected
+
+        return None
