@@ -323,7 +323,7 @@ class ProteinValidator(Validator):
 
         If `classification.nomenclature == Nomenclature.HGVS`, will return the accession
         in the HGVS expression.
-        Else, will get the accessions that transcript mappings have for the gene
+        Else, will get the accessions that transcript mappings or UTA have for the gene
 
         :param classification: The classification for list of tokens
         :param errors: List of errors
@@ -333,7 +333,9 @@ class ProteinValidator(Validator):
             return [classification.ac]
 
         gene_symbol = classification.gene_token.token
-        accessions = self.transcript_mappings.protein_transcripts(gene_symbol)
+        from_mappings = self.transcript_mappings.protein_transcripts(gene_symbol)
+        from_uta = (await self.uta.get_transcripts(gene=gene_symbol))["pro_ac"]
+        accessions = sorted({*from_mappings, *from_uta})
         if not accessions:
             errors.append(f"No protein accessions found for gene symbol: {gene_symbol}")
         return accessions
