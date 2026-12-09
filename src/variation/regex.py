@@ -53,6 +53,10 @@ PROTEIN_DELETION = re.compile(
     r"^(?P<aa0>[a-zA-z]+)(?P<pos0>\d+)(_(?P<aa1>[a-zA-z]+)(?P<pos1>\d+))?del(?P<deleted_sequence>[a-zA-z]+)?$"
 )
 
+PROTEIN_DUPLICATION = re.compile(
+    r"^(?P<aa0>[a-zA-z]+)(?P<pos0>\d+)(_(?P<aa1>[a-zA-z]+)(?P<pos1>\d+))?dup$"
+)
+
 PROTEIN_REFERENCE_AGREE = re.compile(r"^(?P<ref>[a-zA-z]+)(?P<pos>\d+)=$")
 
 
@@ -97,6 +101,11 @@ GENOMIC_DELETION_AMBIGUOUS_3 = re.compile(
 PROTEIN_REGEXPRS: list[tuple[Any, TokenType, ClassificationType]] = [
     (PROTEIN_DELINS, TokenType.PROTEIN_DELINS, ClassificationType.PROTEIN_DELINS),
     (PROTEIN_DELETION, TokenType.PROTEIN_DELETION, ClassificationType.PROTEIN_DELETION),
+    (
+        PROTEIN_DUPLICATION,
+        TokenType.PROTEIN_DUPLICATION,
+        ClassificationType.PROTEIN_DUPLICATION,
+    ),
     (
         PROTEIN_SUBSTITUTION,
         TokenType.PROTEIN_SUBSTITUTION,

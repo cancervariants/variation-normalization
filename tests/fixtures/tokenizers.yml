@@ -330,6 +330,41 @@ genomic_insertion:
     - token: g.32867861_32867862delinsT
     - token: 123_124insAGCX
 
+protein_duplication:
+  should_match:
+    - token: p.His773dup
+    - token: His773dup
+    - token: p.(His773dup)
+    - token: (His773dup)
+    - token: p.H773dup
+    - token: H773dup
+    - token: p.(H773dup)
+    - token: (H773dup)
+    - token: Asn771_His773dup
+    - token: p.Asn771_His773dup
+    - token: p.(Asn771_His773dup)
+    - token: (Asn771_His773dup)
+    - token: N771_H773dup
+    - token: p.N771_H773dup
+  should_not_match:
+    - token: His773duplication
+    - token: (His773duplication)
+    - token: p.His773duplication
+    - token: c.His773dup
+    - token: HisSup773dup
+    - token: dupHis773
+    - token: 773Hisdup
+    - token: His773_Asndup
+    - token: His_Asn773dup
+    - token: p.(H773dup
+    - token: p.H773dup)
+    - token: H773dupH
+    - token: His773_V774dup
+    - token: h773dup
+    - token: H773del
+    - token: 49531262dup
+    - token: g.49531262dup
+
 genomic_duplication:
   should_match:
     - token: g.2087938_2087948dup
@@ -337,6 +372,7 @@ genomic_duplication:
   should_not_match:
     - token: 49531262dup
     - token: dupdup
+    - token: H773dup
     - token: g.(?_30417576)_(31394018_?)dup
     - token: g.(31060227_31100351)_(33274278_33417151)dup
     - token: g.(?_154021812)_154092209dup

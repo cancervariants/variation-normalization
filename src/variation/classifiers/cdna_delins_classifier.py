@@ -31,6 +31,11 @@ class CdnaDelInsClassifier(Classifier):
             ],
             [
                 TokenType.GENE,
+                TokenType.PROTEIN_DUPLICATION,
+                TokenType.CDNA_DELINS,
+            ],
+            [
+                TokenType.GENE,
                 TokenType.PROTEIN_FRAMESHIFT,
                 TokenType.CDNA_DELINS,
             ],

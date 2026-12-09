@@ -23,6 +23,7 @@ from variation.schemas.classification_response_schema import (
     GenomicSubstitutionClassification,
     ProteinDeletionClassification,
     ProteinDelInsClassification,
+    ProteinDuplicationClassification,
     ProteinInsertionClassification,
     ProteinReferenceAgreeClassification,
     ProteinStopGainClassification,
@@ -286,6 +287,19 @@ def test_genomic_insertion(all_fixtures, test_tokenizer, test_classifier):
     """Test that genomic insertion classifier works"""
     fixture_name = "genomic_insertion"
     expected_classification = GenomicInsertionClassification
+    classifier_checks(
+        all_fixtures,
+        test_tokenizer,
+        test_classifier,
+        fixture_name,
+        expected_classification,
+    )
+
+
+def test_protein_duplication(all_fixtures, test_tokenizer, test_classifier):
+    """Test that protein duplication classifier works"""
+    fixture_name = "protein_duplication"
+    expected_classification = ProteinDuplicationClassification
     classifier_checks(
         all_fixtures,
         test_tokenizer,
