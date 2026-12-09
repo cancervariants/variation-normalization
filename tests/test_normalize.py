@@ -39,6 +39,76 @@ def dis3_p63a():
 
 
 @pytest.fixture(scope="module")
+def h3c2_k28m():
+    """Create H3C2 K28M test fixture (NP_003528.1)."""
+    params = {
+        "location": {
+            "start": 27,
+            "end": 28,
+            "sequenceReference": {
+                "type": "SequenceReference",
+                "refgetAccession": "SQ.oSor6wOA2uEwGwU7mqPtPVXs5kE1ej4r",
+            },
+            "sequence": "K",
+            "type": "SequenceLocation",
+        },
+        "state": {"sequence": "M", "type": "LiteralSequenceExpression"},
+        "type": "Allele",
+    }
+    return models.Allele(**params)
+
+
+@pytest.fixture(scope="module")
+def myd88_l252p():
+    """Create MYD88 L252P test fixture (NP_002459.3). The same change is L265P on
+    NP_002459.2.
+    """
+    params = {
+        "location": {
+            "start": 251,
+            "end": 252,
+            "sequenceReference": {
+                "type": "SequenceReference",
+                "refgetAccession": "SQ.uLrM2weUvIG4D3QPvxVk9LtV1iDfocak",
+            },
+            "sequence": "L",
+            "type": "SequenceLocation",
+        },
+        "state": {"sequence": "P", "type": "LiteralSequenceExpression"},
+        "type": "Allele",
+    }
+    return models.Allele(**params)
+
+
+@pytest.fixture(scope="module")
+def ppp6c_r264c():
+    """Create PPP6C R264C test fixture (NP_002712.1, MANE Select). R is also at 264
+    on a shorter isoform, where it is R286 of NP_002712.1.
+    """
+    digest = "GBgHSEiIT9N89paEpxufTeW9_M0gYoC-"
+    loc_digest = "a4NMh3ouEj2oEuvNztxP9aplWpAsaKEP"
+    params = {
+        "id": f"ga4gh:VA.{digest}",
+        "digest": digest,
+        "location": {
+            "id": f"ga4gh:SL.{loc_digest}",
+            "digest": loc_digest,
+            "start": 263,
+            "end": 264,
+            "sequenceReference": {
+                "type": "SequenceReference",
+                "refgetAccession": "SQ.W8G3X5zEB88ZPZSMok-betrOAhOIy842",
+            },
+            "sequence": "R",
+            "type": "SequenceLocation",
+        },
+        "state": {"sequence": "C", "type": "LiteralSequenceExpression"},
+        "type": "Allele",
+    }
+    return models.Allele(**params)
+
+
+@pytest.fixture(scope="module")
 def tp53_g262c():
     """Create TP53 G262C test fixture."""
     params = {
@@ -616,6 +686,21 @@ async def test_protein_substitution(test_handler, braf_v600e, dis3_p63a):
 
     resp = await test_handler.normalize("DIS3 P63A")
     assertion_checks(resp, dis3_p63a)
+
+
+@pytest.mark.asyncio
+async def test_protein_accession_only_in_uta(
+    test_handler, h3c2_k28m, myd88_l252p, ppp6c_r264c
+):
+    """Test that free text normalizes on a protein accession that only UTA has."""
+    resp = await test_handler.normalize("HIST1H3B K28M")
+    assertion_checks(resp, h3c2_k28m)
+
+    resp = await test_handler.normalize("MYD88 L265P")
+    assertion_checks(resp, myd88_l252p)
+
+    resp = await test_handler.normalize("PPP6C R264C")
+    assertion_checks(resp, ppp6c_r264c, check_vrs_id=True)
 
 
 @pytest.mark.asyncio

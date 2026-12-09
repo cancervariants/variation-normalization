@@ -120,20 +120,6 @@ class Validator(ABC):
             ]
         return await self.get_valid_invalid_results(classification, accessions)
 
-    def get_protein_accessions(self, gene_token: GeneToken, errors: list) -> list[str]:
-        """Get accessions for variations with protein reference sequence.
-
-        :param gene_token: Gene token for a classification
-        :param errors: List of errors
-        :return: List of possible protein accessions for the variation
-        """
-        accessions = self.transcript_mappings.protein_transcripts(gene_token.token)
-        if not accessions:
-            errors.append(
-                f"No protein accessions found for gene symbol: {gene_token.token}"
-            )
-        return accessions
-
     def get_cdna_accessions(self, gene_token: GeneToken, errors: list) -> list[str]:
         """Get accessions for variations with cDNA reference sequence.
 
@@ -325,6 +311,34 @@ class Validator(ABC):
                 )
 
         return errors
+
+
+class ProteinValidator(Validator):
+    """The Validator for variants on a protein reference sequence"""
+
+    async def get_accessions(
+        self, classification: Classification, errors: list
+    ) -> list[str]:
+        """Get protein accessions for a given classification.
+
+        If `classification.nomenclature == Nomenclature.HGVS`, will return the accession
+        in the HGVS expression.
+        Else, will get the accessions that transcript mappings or UTA have for the gene
+
+        :param classification: The classification for list of tokens
+        :param errors: List of errors
+        :return: List of accessions
+        """
+        if classification.nomenclature == Nomenclature.HGVS:
+            return [classification.ac]
+
+        gene_symbol = classification.gene_token.token
+        from_mappings = self.transcript_mappings.protein_transcripts(gene_symbol)
+        from_uta = (await self.uta.get_transcripts(gene=gene_symbol))["pro_ac"]
+        accessions = sorted({*from_mappings, *from_uta})
+        if not accessions:
+            errors.append(f"No protein accessions found for gene symbol: {gene_symbol}")
+        return accessions
 
 
 class GenomicValidator(Validator):
