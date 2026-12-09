@@ -16,6 +16,7 @@ from variation.schemas.variation_schema import (
     Insertion,
     ProteinDeletion,
     ProteinDelIns,
+    ProteinDuplication,
     ProteinInsertion,
     ProteinReferenceAgree,
     ReferenceAgree,
@@ -47,6 +48,7 @@ class TokenType(str, Enum):
     PROTEIN_STOP_GAIN = "protein_stop_gain"
     PROTEIN_DELETION = "protein_deletion"
     PROTEIN_DELINS = "protein_delins"
+    PROTEIN_DUPLICATION = "protein_duplication"
     PROTEIN_FRAMESHIFT = "protein_frameshift"
     PROTEIN_INSERTION = "protein_insertion"
     PROTEIN_SUBSTITUTION = "protein_substitution"
@@ -232,6 +234,13 @@ class ProteinInsertionToken(Token, ProteinInsertion):
     """Token for insertion on protein reference sequence"""
 
     token_type: Literal[TokenType.PROTEIN_INSERTION] = TokenType.PROTEIN_INSERTION
+    coordinate_type: Literal[AnnotationLayer.PROTEIN] = AnnotationLayer.PROTEIN
+
+
+class ProteinDuplicationToken(Token, ProteinDuplication):
+    """Token for duplication on protein reference sequence"""
+
+    token_type: Literal[TokenType.PROTEIN_DUPLICATION] = TokenType.PROTEIN_DUPLICATION
     coordinate_type: Literal[AnnotationLayer.PROTEIN] = AnnotationLayer.PROTEIN
 
 

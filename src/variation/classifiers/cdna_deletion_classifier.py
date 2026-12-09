@@ -31,6 +31,11 @@ class CdnaDeletionClassifier(Classifier):
             ],
             [
                 TokenType.GENE,
+                TokenType.PROTEIN_DUPLICATION,
+                TokenType.CDNA_DELETION,
+            ],
+            [
+                TokenType.GENE,
                 TokenType.PROTEIN_FRAMESHIFT,
                 TokenType.CDNA_DELETION,
             ],

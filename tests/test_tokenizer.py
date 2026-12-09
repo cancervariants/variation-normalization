@@ -25,6 +25,7 @@ from variation.schemas.token_response_schema import (
     HgvsToken,
     ProteinDeletionToken,
     ProteinDelInsToken,
+    ProteinDuplicationToken,
     ProteinFrameshiftToken,
     ProteinInsertionToken,
     ProteinReferenceAgreeToken,
@@ -48,6 +49,7 @@ from variation.tokenizers import (
     GenomicSubstitution,
     ProteinDeletion,
     ProteinDelIns,
+    ProteinDuplication,
     ProteinFrameshift,
     ProteinInsertion,
     ProteinReferenceAgree,
@@ -231,6 +233,14 @@ def test_genomic_insertion(all_fixtures):
     fixture_name = "genomic_insertion"
     tokenizer_instance = GenomicInsertion
     expected_token = GenomicInsertionToken
+    tokenizer_checks(all_fixtures, fixture_name, tokenizer_instance, expected_token)
+
+
+def test_protein_duplication(all_fixtures):
+    """Test that protein duplication tokenizer works"""
+    fixture_name = "protein_duplication"
+    tokenizer_instance = ProteinDuplication
+    expected_token = ProteinDuplicationToken
     tokenizer_checks(all_fixtures, fixture_name, tokenizer_instance, expected_token)
 
 

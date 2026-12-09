@@ -14,6 +14,7 @@ from variation.schemas.variation_schema import (
     Insertion,
     ProteinDeletion,
     ProteinDelIns,
+    ProteinDuplication,
     ProteinInsertion,
     ProteinReferenceAgree,
     ReferenceAgree,
@@ -50,6 +51,7 @@ class ClassificationType(str, Enum):
     PROTEIN_INSERTION = "protein_insertion"
     CDNA_INSERTION = "cdna_insertion"
     GENOMIC_INSERTION = "genomic_insertion"
+    PROTEIN_DUPLICATION = "protein_duplication"
     GENOMIC_DUPLICATION = "genomic_duplication"
     GENOMIC_DUPLICATION_AMBIGUOUS = "genomic_duplication_ambiguous"
     AMPLIFICATION = "amplification"
@@ -190,6 +192,14 @@ class GenomicDelInsClassification(Classification, DelIns):
 
     classification_type: Literal[ClassificationType.GENOMIC_DELINS] = (
         ClassificationType.GENOMIC_DELINS
+    )
+
+
+class ProteinDuplicationClassification(Classification, ProteinDuplication):
+    """Define protein duplication classification"""
+
+    classification_type: Literal[ClassificationType.PROTEIN_DUPLICATION] = (
+        ClassificationType.PROTEIN_DUPLICATION
     )
 
 
