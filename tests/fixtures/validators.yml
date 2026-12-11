@@ -196,6 +196,7 @@ cdna_insertion:
     - query: ENST00000331728.9:c.2049_2050insA
     - query: LIMK2 c.2049_2050insA
     - query: VHL D126fs (c.375_376insC)
+    - query: EGFR H773dup (c.2319_2320insCAC)
   should_not_match:
     - query: NM_007294.3:c.7224_7225insTC
     - query: LIMK2 c.486488_48649545656530insA
@@ -217,6 +218,22 @@ genomic_deletion_ambiguous:
   should_not_match:
     - query: NC_000023.11:g.(?_156013167)_(155980375_?)del
     - query: NC_000024.10:g.(14076805_14076804)_(14076803_14076802)del
+
+protein_duplication:
+  should_match:
+    - query: NP_005219.2:p.His773dup
+    - query: NP_005219.2:p.(His773dup)
+    - query: NP_005219.2:p.Asn771_His773dup
+    - query: EGFR H773dup
+    - query: EGFR N771_H773dup
+    - query: ERBB2 Y772_A775dup
+    - query: TP53 S260_L264dup
+  should_not_match:
+    - query: EGFR H774dup
+    - query: EGFR N771_V773dup
+    - query: EGFR H773_N771dup
+    - query: EGFR H773_H773dup
+    - query: NP_005219.2:p.Val773dup
 
 genomic_duplication:
   should_match:

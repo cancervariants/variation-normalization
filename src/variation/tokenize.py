@@ -21,6 +21,7 @@ from variation.tokenizers import (
     GnomadVCF,
     ProteinDeletion,
     ProteinDelIns,
+    ProteinDuplication,
     ProteinFrameshift,
     ProteinInsertion,
     ProteinReferenceAgree,
@@ -100,6 +101,7 @@ class Tokenize:
             CdnaInsertion(),
             GenomicInsertion(),
             # Duplication
+            ProteinDuplication(),
             GenomicDuplication(),
         ]
 

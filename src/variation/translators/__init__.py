@@ -16,6 +16,7 @@ from .genomic_reference_agree import GenomicReferenceAgree
 from .genomic_substitution import GenomicSubstitution
 from .protein_deletion import ProteinDeletion
 from .protein_delins import ProteinDelIns
+from .protein_duplication import ProteinDuplication
 from .protein_insertion import ProteinInsertion
 from .protein_reference_agree import ProteinReferenceAgree
 from .protein_stop_gain import ProteinStopGain
@@ -38,6 +39,7 @@ __all__ = [
     "GenomicSubstitution",
     "ProteinDelIns",
     "ProteinDeletion",
+    "ProteinDuplication",
     "ProteinInsertion",
     "ProteinReferenceAgree",
     "ProteinStopGain",

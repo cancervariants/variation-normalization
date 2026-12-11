@@ -6,7 +6,7 @@ coordinate type:
 
 | Input | Coordinate type | Supported change types |
 | --- | --- | --- |
-| HGVS or free text | Protein (p.) | Substitution, stop gain, reference agree, deletion, insertion, deletion-insertion |
+| HGVS or free text | Protein (p.) | Substitution, stop gain, reference agree, deletion, insertion, deletion-insertion, duplication |
 | HGVS or free text | Coding DNA (c.) | Substitution, reference agree, deletion, insertion, deletion-insertion |
 | HGVS or free text | Genomic (g.) | Substitution, reference agree, deletion, ambiguous deletion, insertion, deletion-insertion, duplication, ambiguous duplication |
 | gnomAD-style VCF | Genomic (g.) | Substitution, reference agree, deletion, insertion, deletion-insertion |
@@ -32,6 +32,7 @@ coordinate type:
 | Deletion | `EGFR L747_T751del`, `NP_004439.2:p.Leu755_Thr759del` |
 | Insertion | `EGFR D770_N771insGL`, `NP_005219.2:p.Asp770_Asn771insGlyLeu` |
 | Deletion-insertion | `EGFR L747_T751delinsP`, `NP_001333827.1:p.Leu747_Thr751delinsPro` |
+| Duplication | `EGFR H773dup`, `EGFR N771_H773dup`, `NP_005219.2:p.Asn771_His773dup` |
 
 ### Coding DNA (c.)
 

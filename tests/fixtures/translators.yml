@@ -813,6 +813,80 @@ protein_deletion:
           },
         ]
 
+protein_duplication:
+  tests:
+    - query: NP_005219.2:p.His773dup
+      variations:
+        [
+          {
+            "location":
+              {
+                "end": 773,
+                "start": 772,
+                "sequenceReference":
+                  {
+                    "type": "SequenceReference",
+                    "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
+                  },
+                "type": "SequenceLocation",
+              },
+            "state":
+              {
+                "type": "ReferenceLengthExpression",
+                "repeatSubunitLength": 1,
+                "length": 2,
+                "sequence": "HH",
+              },
+            "type": "Allele",
+          },
+        ]
+    - query: EGFR N771_H773dup
+      variations:
+        [
+          {
+            "location":
+              {
+                "end": 773,
+                "start": 770,
+                "sequenceReference":
+                  {
+                    "type": "SequenceReference",
+                    "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
+                  },
+                "type": "SequenceLocation",
+              },
+            "state":
+              {
+                "type": "ReferenceLengthExpression",
+                "repeatSubunitLength": 3,
+                "length": 6,
+                "sequence": "NPHNPH",
+              },
+            "type": "Allele",
+          },
+          {
+            "location":
+              {
+                "end": 773,
+                "start": 770,
+                "sequenceReference":
+                  {
+                    "type": "SequenceReference",
+                    "refgetAccession": "SQ.OWicZUhcw_9nRH2SQjawk7BAEkrUIe__",
+                  },
+                "type": "SequenceLocation",
+              },
+            "state":
+              {
+                "type": "ReferenceLengthExpression",
+                "repeatSubunitLength": 3,
+                "length": 6,
+                "sequence": "NPHNPH",
+              },
+            "type": "Allele",
+          },
+        ]
+
 cdna_deletion:
   tests:
     - query: NM_004448.3:c.2263_2277delTTGAGGGAAAACACA

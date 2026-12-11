@@ -83,6 +83,13 @@ class Duplication(BaseModel):
     pos1: StrictInt | None = None
 
 
+class ProteinDuplication(Duplication):
+    """Define model for protein duplication variation"""
+
+    aa0: StrictStr
+    aa1: StrictStr | None = None
+
+
 class DupDelAmbiguous(BaseModel):
     """Define model for duplication/deletion ambiguous variation"""
 

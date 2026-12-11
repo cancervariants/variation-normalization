@@ -25,6 +25,7 @@ from variation.translators import (
     GenomicSubstitution,
     ProteinDeletion,
     ProteinDelIns,
+    ProteinDuplication,
     ProteinInsertion,
     ProteinReferenceAgree,
     ProteinStopGain,
@@ -393,6 +394,24 @@ async def test_genomic_insertion(
     """Test that genomic insertion validator works correctly"""
     translator_instance = GenomicInsertion
     fixture_name = "genomic_insertion"
+    await translator_checks(
+        all_fixtures,
+        test_tokenizer,
+        test_classifier,
+        test_validator,
+        trans_params,
+        fixture_name,
+        translator_instance,
+    )
+
+
+@pytest.mark.asyncio
+async def test_protein_duplication(
+    all_fixtures, trans_params, test_tokenizer, test_classifier, test_validator
+):
+    """Test that protein duplication translator works correctly"""
+    translator_instance = ProteinDuplication
+    fixture_name = "protein_duplication"
     await translator_checks(
         all_fixtures,
         test_tokenizer,
