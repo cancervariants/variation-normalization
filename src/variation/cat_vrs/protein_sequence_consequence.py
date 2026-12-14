@@ -1,7 +1,7 @@
 """Normalize protein variation expressions and construct protein sequence consequences."""
 
-from ga4gh.cat_vrs.models import Constraint, DefiningAlleleConstraint
-from ga4gh.cat_vrs.recipes import ProteinSequenceConsequence
+from ga4gh.cat_vrs.models import Constraint, DefiningAlleleConstraint, Relation
+from ga4gh.cat_vrs.recipes import ProteinSequenceConsequence, SystemUri
 from ga4gh.core.models import MappableConcept
 from ga4gh.vrs import models
 from pydantic import BaseModel, ConfigDict
@@ -13,8 +13,8 @@ from variation.schemas.normalize_response_schema import ServiceMeta
 
 TRANSLATION_OF: JsonDict = {
     "primaryCoding": {
-        "code": "translation_of",
-        "system": "http://www.sequenceontology.org",
+        "code": Relation.TRANSLATION_OF.value,
+        "system": SystemUri.SEQUENCE_ONTOLOGY.value,
     }
 }
 
