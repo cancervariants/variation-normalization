@@ -1,7 +1,8 @@
 # VRS compatibility
 
-For the exact VRS specification version your API reports, check
-`specMetadata.vrsVersion` in the `/service-info` response.
+The `/service-info` response reports the VRS specification version in
+`specMetadata.vrsVersion` and the Cat-VRS specification version in
+`specMetadata.catVrsVersion`.
 
 | variation-normalization branch | variation-normalizer version | gene-normalizer version | VRS version |
 | ---- | --- | ---- | --- |

@@ -5,6 +5,7 @@ from typing import Literal
 from urllib.parse import unquote
 
 from cool_seq_tool.handlers import SeqRepoAccess
+from cool_seq_tool.schemas import AnnotationLayer
 from cool_seq_tool.sources import UtaDatabase
 from ga4gh.vrs import models
 
@@ -181,6 +182,8 @@ class Normalize(ToVRS):
         | None = None,
         baseline_copies: int | None = None,
         copy_change: models.CopyChange | None = None,
+        *,
+        annotate_sequence_reference: bool = False,
     ) -> NormalizeService:
         """Normalize and translate a HGVS, gnomAD VCF or Free Text description on GRCh37
         or GRCh38 assembly to a VRS variation. Performs fully-justfied allele
@@ -195,6 +198,8 @@ class Normalize(ToVRS):
         :param baseline_copies: Baseline copies for HGVS duplications and deletions
         :param copy_change: The copy change for HGVS duplications and deletions
             represented as Copy Number Change Variation.
+        :param annotate_sequence_reference: Include sequence type annotations
+            from the selected translation on the returned allele's reference.
         :return: NormalizeService with variation and warnings
         """
         label = q.strip()
@@ -244,6 +249,7 @@ class Normalize(ToVRS):
             return NormalizeService(**params)
 
         variation = None
+        annotation_layer = None
         if validation_summary.valid_results:
             # Get translated VRS representations for valid results
             translations, warnings = await self.get_translations(
@@ -262,14 +268,19 @@ class Normalize(ToVRS):
                         translations, ac_status
                     )
                     if translation_result:
+                        selected_classification = (
+                            translation_result.validation_result.classification
+                        )
+                        annotation_layer = (
+                            selected_classification.classification_type.annotation_layer
+                        )
                         if (
                             translation_result.vrs_seq_loc_ac_status
                             == VrsSeqLocAcStatus.NA
+                            and annotation_layer
+                            in {AnnotationLayer.PROTEIN, AnnotationLayer.CDNA}
                         ):
-                            classification_type = translation_result.validation_result.classification.classification_type.value
-                            if classification_type.startswith(("protein", "cdna")):
-                                # Only supports protein/cDNA at the moment
-                                warnings.append("Unable to find MANE representation")
+                            warnings.append("Unable to find MANE representation")
                         break
 
                 try:
@@ -291,4 +302,24 @@ class Normalize(ToVRS):
 
         params["variation"] = variation
         params["warnings"] = warnings
-        return NormalizeService(**params)
+        response = NormalizeService(**params)
+        vrs_variation = response.variation
+        # If /to_vrs also needs these fields, use the translator's output annotation
+        # layer when constructing the allele. Both paths can then avoid an alias lookup.
+        if (
+            annotate_sequence_reference
+            and isinstance(vrs_variation, models.Allele)
+            and isinstance(vrs_variation.location, models.SequenceLocation)
+        ):
+            sequence_reference = vrs_variation.location.sequenceReference
+            if isinstance(sequence_reference, models.SequenceReference):
+                if annotation_layer == AnnotationLayer.PROTEIN:
+                    sequence_reference.moleculeType = models.MoleculeType.PROTEIN
+                    sequence_reference.residueAlphabet = models.ResidueAlphabet.AA
+                elif annotation_layer in {
+                    AnnotationLayer.CDNA,
+                    AnnotationLayer.GENOMIC,
+                }:
+                    sequence_reference.residueAlphabet = models.ResidueAlphabet.NA
+
+        return response

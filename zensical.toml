@@ -22,6 +22,7 @@ nav = [
     { "Query handler" = "api/query.md" },
     { "Normalization" = "api/normalize.md" },
     { "VRS translation" = "api/to_vrs.md" },
+    { "Cat-VRS" = "api/cat_vrs.md" },
     { "Copy number conversion" = "api/to_copy_number_variation.md" },
     { "gnomAD VCF to protein" = "api/gnomad_vcf_to_protein_variation.md" },
     { "HGVS mode handler" = "api/hgvs_dup_del_mode.md" },
