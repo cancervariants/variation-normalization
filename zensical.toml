@@ -14,7 +14,7 @@ nav = [
   ] },
   { "Variant support" = [
     { "Supported nomenclatures" = "supported_nomenclatures.md" },
-    { "VRS compatibility" = "supported_vrs_versions.md" },
+    { "Supported GKM versions" = "supported_gkm_versions.md" },
     { "HGVS deletions and duplications" = "hgvs_dup_del_mode.md" },
   ] },
   { "API reference" = [
