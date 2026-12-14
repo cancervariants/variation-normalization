@@ -105,6 +105,8 @@ hgvs:
     - token: LRGp1
     - token: ERBB2:c.2326_2327delinsCT
     - token: LRG_199t1:c.54G>H
+    - token: ENST00000456328.2:n.100A>G
+    - token: NM_000551.3:r.100a>g
 
 cdna_substitution:
   should_match:

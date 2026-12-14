@@ -12,7 +12,7 @@ class HGVS(Tokenizer):
     """The HGVS tokenizer class."""
 
     splitter = re.compile(
-        r"^(?P<accession>(NC_|NM_|NP_|ENSP|ENST)[^:\s]+):(?P<coordinate>[cgnpr])\.(?P<change>\S+)$"
+        r"^(?P<accession>(NC_|NM_|NP_|ENSP|ENST)[^:\s]+):(?P<coordinate>[cgp])\.(?P<change>\S+)$"
     )
 
     def match(self, input_string: str) -> HgvsToken | None:

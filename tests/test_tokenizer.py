@@ -1,6 +1,7 @@
 """Module for testing tokenizers"""
 
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 import yaml
@@ -21,6 +22,7 @@ from variation.schemas.token_response_schema import (
     GenomicInsertionToken,
     GenomicReferenceAgreeToken,
     GenomicSubstitutionToken,
+    HgvsToken,
     ProteinDeletionToken,
     ProteinDelInsToken,
     ProteinFrameshiftToken,
@@ -29,13 +31,16 @@ from variation.schemas.token_response_schema import (
     ProteinStopGainToken,
     ProteinSubstitutionToken,
 )
+from variation.tokenize import Tokenize
 from variation.tokenizers import (
+    HGVS,
     CdnaDeletion,
     CdnaDelIns,
     CdnaGenomicReferenceAgree,
     CdnaInsertion,
     CdnaSubstitution,
     FreeTextCategorical,
+    GeneSymbol,
     GenomicDeletion,
     GenomicDelIns,
     GenomicDuplication,
@@ -243,3 +248,22 @@ def test_genomic_duplication_ambiguous(all_fixtures):
     tokenizer_instance = GenomicDuplication
     expected_token = GenomicDuplicationAmbiguousToken
     tokenizer_checks(all_fixtures, fixture_name, tokenizer_instance, expected_token)
+
+
+def test_hgvs(all_fixtures):
+    """Check HGVS syntax for the supported coordinate types."""
+    tokenizer_checks(all_fixtures, "hgvs", HGVS, HgvsToken)
+
+
+@pytest.mark.parametrize(
+    "query", ["ENST00000456328.2:n.100A>G", "NM_000551.3:r.100a>g"]
+)
+def test_tokenize_unsupported_hgvs_coordinate(query):
+    """Unsupported HGVS coordinates emit a warning instead of raising."""
+    gene_symbol = Mock(spec=GeneSymbol)
+    gene_symbol.match.return_value = None
+    warnings = []
+
+    Tokenize(gene_symbol).perform(query, warnings)
+
+    assert f"Unable to tokenize: {query}" in warnings
