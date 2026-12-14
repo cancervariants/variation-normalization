@@ -273,8 +273,9 @@ async def normalize(
     "/variation/protein_sequence_consequence",
     summary="Describe a protein sequence change as a Cat-VRS Protein Sequence Consequence",
     description=(
-        "The service identifies the change on a protein reference sequence and returns "
-        "the VRS protein allele as the defining allele of the consequence. "
+        "The service normalizes the supplied protein HGVS or free-text expression "
+        "and uses the resulting VRS protein allele as the defining allele of the "
+        "consequence. "
         "This endpoint uses the default HGVS duplication and deletion "
         "mode and does not accept an `hgvs_dup_del_mode` override."
     ),
