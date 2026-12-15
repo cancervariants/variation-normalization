@@ -2,6 +2,7 @@
 
 from typing import Literal, NamedTuple
 
+from cool_seq_tool.schemas import AnnotationLayer
 from ga4gh.vrs import models
 from pydantic import StrictInt, StrictStr, ValidationError
 
@@ -152,7 +153,7 @@ class AmbiguousTranslator(Translator):
         refget_accession = get_refget_accession(self.seqrepo_access, ac, warnings)
         if refget_accession:
             seq_loc = self.vrs.get_sequence_loc(
-                refget_accession, start, end
+                refget_accession, start, end, AnnotationLayer.GENOMIC
             ).model_dump(exclude_none=True)
         else:
             seq_loc = {}

@@ -60,6 +60,7 @@ def _get_priority_sequence_location(
             location = locs[0]
 
         if location:
+            location["sequenceReference"]["moleculeType"] = models.MoleculeType.GENOMIC
             # DynamoDB stores as Decimal, so need to convert to int
             for k in ("start", "end"):
                 location[k] = int(location[k])

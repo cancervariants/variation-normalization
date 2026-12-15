@@ -207,7 +207,7 @@ class Normalize(ToVRS):
         :param baseline_copies: Baseline copy count required for copy number count mode.
         :param copy_change: Copy change for duplications and deletions in copy number
             change mode.
-        :param annotate_sequence_reference: Set ``moleculeType`` and ``residueAlphabet``
+        :param annotate_sequence_reference: Set ``residueAlphabet``
             on the allele's sequence reference using the selected translation's
             annotation layer.
         :return: Service metadata, warnings, and the variation if normalization succeeds.
@@ -313,8 +313,6 @@ class Normalize(ToVRS):
         params["warnings"] = warnings
         response = NormalizeService(**params)
         vrs_variation = response.variation
-        # If /to_vrs also needs these fields, use the translator's output annotation
-        # layer when constructing the allele. Both paths can then avoid an alias lookup.
         if (
             annotate_sequence_reference
             and isinstance(vrs_variation, models.Allele)
@@ -323,13 +321,11 @@ class Normalize(ToVRS):
             sequence_reference = vrs_variation.location.sequenceReference
             if isinstance(sequence_reference, models.SequenceReference):
                 if annotation_layer == AnnotationLayer.PROTEIN:
-                    sequence_reference.moleculeType = models.MoleculeType.PROTEIN
                     sequence_reference.residueAlphabet = models.ResidueAlphabet.AA
-                elif annotation_layer == AnnotationLayer.CDNA:
-                    sequence_reference.moleculeType = models.MoleculeType.MRNA
-                    sequence_reference.residueAlphabet = models.ResidueAlphabet.NA
-                elif annotation_layer == AnnotationLayer.GENOMIC:
-                    sequence_reference.moleculeType = models.MoleculeType.GENOMIC
+                elif annotation_layer in {
+                    AnnotationLayer.CDNA,
+                    AnnotationLayer.GENOMIC,
+                }:
                     sequence_reference.residueAlphabet = models.ResidueAlphabet.NA
 
         return response
