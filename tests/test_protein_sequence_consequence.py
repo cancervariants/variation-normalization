@@ -3,6 +3,7 @@
 import pytest
 from fastapi.testclient import TestClient
 from ga4gh.vrs import models
+from httpx2 import ASGITransport, AsyncClient
 
 from variation.cat_vrs.protein_sequence_consequence import (
     build_protein_sequence_consequence,
@@ -54,7 +55,7 @@ def test_required_expression(expression: str | None) -> None:
     assert response.json()["detail"][0]["loc"] == ["query", "variation"]
 
 
-def test_protein_sequence_consequence_endpoint(braf_v600e: models.Allele) -> None:
+async def test_protein_sequence_consequence_endpoint(braf_v600e: models.Allele) -> None:
     """Serialize the defining protein allele and omit members."""
     expression = "BRAF V600E"
     expected_allele = braf_v600e.model_dump(mode="json", exclude_none=True)
@@ -62,7 +63,10 @@ def test_protein_sequence_consequence_endpoint(braf_v600e: models.Allele) -> Non
         moleculeType="protein", residueAlphabet="aa"
     )
 
-    response = TestClient(app).get(PATH, params={"variation": f"  {expression}  "})
+    async with AsyncClient(
+        transport=ASGITransport(app=app), base_url="http://test"
+    ) as client:
+        response = await client.get(PATH, params={"variation": f"  {expression}  "})
 
     assert response.status_code == 200
     body = response.json()
