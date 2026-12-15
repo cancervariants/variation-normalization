@@ -308,6 +308,34 @@ def protein_duplication_range():
 
 
 @pytest.fixture(scope="module")
+def protein_duplication_other_isoform():
+    """Create test fixture for protein duplication on a protein that is not the
+    MANE one (NP_872271.1:p.Glu418_Ser420dup). NP_872271.1 and NP_872270.1 are the
+    same sequence.
+    """
+    params = {
+        "location": {
+            "end": 420,
+            "start": 417,
+            "sequenceReference": {
+                "type": "SequenceReference",
+                "refgetAccession": "SQ.uzxQ2slfi_E4a9-wl0vy85AUPowWjcg8",
+            },
+            "sequence": "EAS",
+            "type": "SequenceLocation",
+        },
+        "state": {
+            "length": 6,
+            "repeatSubunitLength": 3,
+            "sequence": "EASEAS",
+            "type": "ReferenceLengthExpression",
+        },
+        "type": "Allele",
+    }
+    return models.Allele(**params)
+
+
+@pytest.fixture(scope="module")
 def cdna_deletion():
     """Create test fixture for cdna deletion range with deleted
     sequence.
@@ -1053,7 +1081,10 @@ async def test_protein_deletion(test_handler, protein_deletion_np_range):
 
 @pytest.mark.asyncio
 async def test_protein_duplication(
-    test_handler, protein_duplication, protein_duplication_range
+    test_handler,
+    protein_duplication,
+    protein_duplication_range,
+    protein_duplication_other_isoform,
 ):
     """Test that Protein Duplication normalizes correctly."""
     for q in [
@@ -1094,6 +1125,22 @@ async def test_protein_duplication(
     # end of the range is before the start
     resp = await test_handler.normalize("EGFR H773_N771dup")
     assert resp.variation is None
+
+    # each end of the range is one amino acid, also next to a cDNA change
+    resp = await test_handler.normalize("EGFR HH773dup (c.2319_2320insCAC)")
+    assert resp.variation is None
+
+    # PKM1 (NP_872271.1) has EAS at 418 to 420, in an exon the MANE protein does not
+    # have. The longest other protein of PKM, NP_001193725.1, has EGS there: the same
+    # ends, another middle. The duplication stays on a protein with EAS
+    resp = await test_handler.normalize("NP_872271.1:p.Glu418_Ser420dup")
+    assertion_checks(resp, protein_duplication_other_isoform)
+
+    # M at 389 is G on NP_001193725.1
+    for q in ["NP_872271.1:p.Met389dup", "PKM M389dup"]:
+        resp = await test_handler.normalize(q)
+        assert resp.variation.location.sequence.root == "M"
+        assert resp.variation.state.sequence.root == "MM"
 
 
 @pytest.mark.asyncio

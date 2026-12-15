@@ -59,12 +59,10 @@ class ProteinDuplication(Tokenizer):
                 one_letter_aa0 = aa0
                 one_letter_aa1 = aa1
 
-            if all(
-                (
-                    type(aa0) is type(one_letter_aa0),
-                    type(aa1) is type(one_letter_aa1),
-                )
-            ):
+            # Each end of the range must name exactly one amino acid. The conversions
+            # above also accept a sequence: `HH`, `HisHis`, and `HIS` as H, I, S
+            ends = [one_letter_aa0] if aa1 is None else [one_letter_aa0, one_letter_aa1]
+            if all(end is not None and len(end) == 1 for end in ends):
                 return ProteinDuplicationToken(
                     input_string=og_input_string,
                     token=og_input_string,

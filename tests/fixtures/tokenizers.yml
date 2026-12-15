@@ -363,6 +363,11 @@ protein_duplication:
     - token: H773dupH
     - token: His773_V774dup
     - token: h773dup
+    - token: HH773dup
+    - token: HisHis773dup
+    - token: HIS773dup
+    - token: NN771_H773dup
+    - token: N771_HH773dup
     - token: H773del
     - token: 49531262dup
     - token: g.49531262dup

@@ -1,6 +1,6 @@
 """Module for Protein Duplication Translation."""
 
-from cool_seq_tool.schemas import AnnotationLayer
+from cool_seq_tool.schemas import AnnotationLayer, CoordinateType
 from ga4gh.vrs import models
 
 from variation.schemas.app_schemas import Endpoint
@@ -54,6 +54,16 @@ class ProteinDuplication(Translator):
             validation_result.classification
         )
 
+        # The duplicated residues on the accession that was validated. Normalization
+        # may only move the duplication to a protein that has these same residues at
+        # these positions. The validator checked the ends of the range, not the middle
+        duplicated_sequence, _ = self.seqrepo_access.get_reference_sequence(
+            validation_result.accession,
+            start=classification.pos0,
+            end=classification.pos1 or classification.pos0,
+            coordinate_type=CoordinateType.RESIDUE,
+        )
+
         return await self.get_p_or_cdna_translation_result(
             endpoint_name,
             validation_result,
@@ -62,4 +72,5 @@ class ProteinDuplication(Translator):
             AltType.DUPLICATION,
             AnnotationLayer.PROTEIN,
             warnings,
+            ref=duplicated_sequence,
         )
