@@ -28,6 +28,7 @@ class HgvsToCopyNumberCountService(ServiceResponse):
                         "sequenceReference": {
                             "type": "SequenceReference",
                             "moleculeType": "genomic",
+                            "residueAlphabet": "na",
                             "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
                         },
                         "start": 49531261,
@@ -67,6 +68,7 @@ class HgvsToCopyNumberChangeService(ServiceResponse):
                         "sequenceReference": {
                             "type": "SequenceReference",
                             "moleculeType": "genomic",
+                            "residueAlphabet": "na",
                             "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
                         },
                         "start": 49531261,

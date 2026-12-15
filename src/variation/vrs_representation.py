@@ -92,6 +92,9 @@ class VRSRepresentation:
                     AnnotationLayer.CDNA: models.MoleculeType.MRNA,
                     AnnotationLayer.GENOMIC: models.MoleculeType.GENOMIC,
                 }[annotation_layer],
+                residueAlphabet=models.ResidueAlphabet.AA
+                if annotation_layer == AnnotationLayer.PROTEIN
+                else models.ResidueAlphabet.NA,
             ),
             start=start,
             end=end,

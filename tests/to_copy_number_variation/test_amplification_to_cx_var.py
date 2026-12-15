@@ -18,6 +18,7 @@ def kit_amplification():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.iy7Zfceb5_VGtTQzJ-v5JpPbpeifHD_V",
             },
             "start": 55599320,

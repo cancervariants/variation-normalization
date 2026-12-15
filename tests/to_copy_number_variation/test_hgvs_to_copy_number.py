@@ -26,6 +26,7 @@ def genomic_dup1_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.VNBualIltAyi2AI_uXcKU7M9XUOuA7MS",
         },
         "start": 49568694,
@@ -75,6 +76,7 @@ def genomic_dup2_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
         },
         "start": 33229406,
@@ -124,6 +126,7 @@ def genomic_dup3_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
         },
         "start": [31078343, 31118467],
@@ -183,6 +186,7 @@ def genomic_dup4_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.iy_UbUrvECxFRX5LPTH_KPojdlT7BKsf",
         },
         "start": [None, 29652251],
@@ -242,6 +246,7 @@ def genomic_dup5_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
         },
         "start": [None, 153287262],
@@ -301,6 +306,7 @@ def genomic_dup6_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
         },
         "start": 153287262,
@@ -349,6 +355,7 @@ def genomic_del1_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.VNBualIltAyi2AI_uXcKU7M9XUOuA7MS",
         },
         "start": 10191494,
@@ -398,6 +405,7 @@ def genomic_del2_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.VNBualIltAyi2AI_uXcKU7M9XUOuA7MS",
         },
         "start": 10188278,
@@ -447,6 +455,7 @@ def genomic_del3_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
         },
         "start": [31078343, 31118467],
@@ -495,6 +504,7 @@ def genomic_del4_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
         },
         "start": [None, 31138612],
@@ -554,6 +564,7 @@ def genomic_del5_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
         },
         "start": [None, 18593473],
@@ -613,6 +624,7 @@ def genomic_del6_37_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.KqaUhJMW3CDjhoVtBetdEKT1n6hM-7Ek",
         },
         "start": 133783901,
