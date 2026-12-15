@@ -1,6 +1,5 @@
 """Create methods used throughout tests."""
 
-import contextlib
 import logging
 
 import pytest
@@ -612,17 +611,6 @@ def genomic_del3_dup3_cn_38(genomic_del3_dup3_loc_not_normalized):
     return models.CopyNumberCount(**params)
 
 
-def _delete_id_and_digest(vrs_obj_dict):
-    """Delete id and digest properties from VRS object"""
-    with contextlib.suppress(KeyError):
-        # Some fixtures have IDs for other tests
-        del vrs_obj_dict["id"]
-
-    with contextlib.suppress(KeyError):
-        # Some fixtures have digests for other tests
-        del vrs_obj_dict["digest"]
-
-
 def _vrs_id_and_digest_existence_checks(vrs_obj_dict, prefix=None):
     """Check that VRS id and digest exists.
 
@@ -659,58 +647,50 @@ def _mane_gene_ext_checks(actual_vo: dict) -> None:
         assert mane_gene["status"]
 
 
+def _assert_variation(actual, expected, *, mane_genes_exts, check_vrs_id):
+    """Compare VRS fields and validate generated identifiers when fixtures omit them."""
+    actual = actual.model_dump(exclude_none=True)
+    expected = expected.model_dump(exclude_none=True)
+
+    if mane_genes_exts:
+        _mane_gene_ext_checks(actual)
+    if not check_vrs_id:
+        prefix = {"CopyNumberCount": "ga4gh:CN.", "CopyNumberChange": "ga4gh:CX."}.get(
+            expected["type"]
+        )
+        _vrs_id_and_digest_existence_checks(actual, prefix=prefix)
+        for obj in (expected, expected["location"]):
+            obj.pop("id", None)
+            obj.pop("digest", None)
+
+    assert actual == expected
+
+
 def assertion_checks(
     normalize_response, test_variation, mane_genes_exts=False, check_vrs_id=False
 ):
-    """Check that normalize_response and test_variation are equal."""
-    actual = normalize_response.variation.model_dump(exclude_none=True)
-    if not check_vrs_id:
-        _vrs_id_and_digest_existence_checks(actual)
-
-    # Check MANE genes existence
-    if mane_genes_exts:
-        _mane_gene_ext_checks(actual)
-
-    expected = test_variation.model_copy().model_dump(exclude_none=True)
-    if not check_vrs_id:
-        _delete_id_and_digest(expected)
-        _delete_id_and_digest(expected["location"])
-
-    assert actual == expected, "variation"
+    """Compare a normalized variation with the expected VRS object."""
+    _assert_variation(
+        normalize_response.variation,
+        test_variation,
+        mane_genes_exts=mane_genes_exts,
+        check_vrs_id=check_vrs_id,
+    )
 
 
 def cnv_assertion_checks(resp, test_fixture, check_vrs_id=False, mane_genes_exts=False):
-    """Check that actual response for to copy number matches expected"""
-    expected = test_fixture.model_copy(deep=True).model_dump(exclude_none=True)
-
+    """Check the copy-number result and any warnings."""
+    assert resp.warnings == []
     if isinstance(resp, NormalizeService):
         actual = resp.variation
-        if isinstance(actual, models.CopyNumberChange):
-            prefix = "ga4gh:CX."
-        elif isinstance(actual, models.CopyNumberCount):
-            prefix = "ga4gh:CN."
-
-        actual = actual.model_dump(exclude_none=True)
+    elif isinstance(test_fixture, models.CopyNumberCount):
+        actual = resp.copy_number_count
     else:
-        try:
-            cnc = resp.copy_number_count
-        except AttributeError:
-            actual = resp.copy_number_change.model_dump(exclude_none=True)
-            prefix = "ga4gh:CX."
-        else:
-            actual = cnc.model_dump(exclude_none=True)
-            prefix = "ga4gh:CN."
+        actual = resp.copy_number_change
 
-    # Check MANE genes existence
-    if mane_genes_exts:
-        _mane_gene_ext_checks(actual)
-
-    if not check_vrs_id:
-        _vrs_id_and_digest_existence_checks(actual, prefix=prefix)
-
-    if not check_vrs_id:
-        _delete_id_and_digest(expected)
-        _delete_id_and_digest(expected["location"])
-
-    assert actual == expected
-    assert resp.warnings == []
+    _assert_variation(
+        actual,
+        test_fixture,
+        mane_genes_exts=mane_genes_exts,
+        check_vrs_id=check_vrs_id,
+    )

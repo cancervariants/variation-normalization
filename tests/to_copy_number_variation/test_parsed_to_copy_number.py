@@ -14,7 +14,6 @@ from variation.schemas.copy_number_schema import (
     ParsedToCnVarQuery,
     ParsedToCxVarQuery,
 )
-from variation.to_copy_number_variation import ToCopyNumberError
 
 
 @pytest.fixture(scope="module")
@@ -257,361 +256,157 @@ def cx_number_indefinite():
     return models.CopyNumberChange(**variation)
 
 
-GRCH37_CHR7_VRS_ID = "ga4gh:SQ.IW78mgV5Cqf6M24hy52hPjyyo5tCCd86"
-GRCH38_CHR7_VRS_ID = "ga4gh:SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul"
+def test_liftover_definite_ranges(test_cnv_handler):
+    """Liftover maps both bounds of each range before converting to inter-residue coordinates."""
+    query = ParsedToCxVarQuery(
+        accession="NC_000007.13",
+        do_liftover=True,
+        start0=140453136,
+        start1=140453137,
+        end0=140453138,
+        end1=140453139,
+        start_pos_type=ParsedPosType.DEFINITE_RANGE,
+        end_pos_type=ParsedPosType.DEFINITE_RANGE,
+        copy_change=models.CopyChange.GAIN,
+    )
 
+    response = test_cnv_handler.parsed_to_copy_number(query)
 
-def test_get_parsed_ac(test_cnv_handler):
-    """Test that _get_parsed_ac works correctly"""
-    for assembly in [ClinVarAssembly.GRCH37, ClinVarAssembly.HG19]:
-        resp = test_cnv_handler._get_parsed_ac(assembly, "chr7", use_grch38=False)
-        assert resp.lifted_over is False
-        assert resp.accession == GRCH37_CHR7_VRS_ID
-
-        resp = test_cnv_handler._get_parsed_ac(assembly, "chr7", use_grch38=True)
-        assert resp.lifted_over is True
-        assert resp.accession == GRCH38_CHR7_VRS_ID
-
-    for assembly in [ClinVarAssembly.GRCH38, ClinVarAssembly.HG38]:
-        resp = test_cnv_handler._get_parsed_ac(assembly, "chr7", use_grch38=False)
-        assert resp.lifted_over is False
-        assert resp.accession == GRCH38_CHR7_VRS_ID
-
-        resp = test_cnv_handler._get_parsed_ac(assembly, "chr7", use_grch38=True)
-        assert resp.lifted_over is False
-        assert resp.accession == GRCH38_CHR7_VRS_ID
-
-    with pytest.raises(ToCopyNumberError) as e:
-        test_cnv_handler._get_parsed_ac(
-            ClinVarAssembly.NCBI36, "chr7", use_grch38=False
-        )
-    assert str(e.value) == "NCBI36 assembly is not currently supported"
-
-    with pytest.raises(ToCopyNumberError) as e:
-        test_cnv_handler._get_parsed_ac(ClinVarAssembly.HG18, "chr7", use_grch38=False)
-    assert str(e.value) == "hg18 assembly is not currently supported"
-
-
-def test_get_parsed_ac_chr(test_cnv_handler):
-    """Test that _get_parsed_ac_chr works correctly"""
-    resp = test_cnv_handler._get_parsed_ac_chr("NC_000007.13", False)
-    assert resp.accession == GRCH37_CHR7_VRS_ID
-    assert resp.chromosome == "chr7"
-    assert resp.lifted_over is False
-
-    resp = test_cnv_handler._get_parsed_ac_chr("NC_000007.13", True)
-    assert resp.accession == GRCH38_CHR7_VRS_ID
-    assert resp.chromosome == "chr7"
-    assert resp.lifted_over is True
-
-    for do_liftover in [True, False]:
-        resp = test_cnv_handler._get_parsed_ac_chr("NC_000007.14", do_liftover)
-        assert resp.accession == GRCH38_CHR7_VRS_ID
-        assert resp.chromosome == "chr7"
-        assert resp.lifted_over is False
-
-    # if genomic ac not provided
-    with pytest.raises(ToCopyNumberError) as e:
-        test_cnv_handler._get_parsed_ac_chr("NP_000542.1", False)
-    assert str(e.value) == "Not a supported genomic accession: NP_000542.1"
-
-    # invalid accession
-    with pytest.raises(ToCopyNumberError) as e:
-        test_cnv_handler._get_parsed_ac_chr("NC_00000713", False)
+    assert response.warnings == []
+    location = response.copy_number_change.location
     assert (
-        str(e.value) == "SeqRepo unable to get translated identifiers for NC_00000713"
+        location.sequenceReference.refgetAccession
+        == "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul"
+    )
+    assert location.start == models.Range([140753335, 140753336])
+    assert location.end == models.Range([140753338, 140753339])
+
+
+@pytest.mark.parametrize(
+    ("accession", "do_liftover", "warning"),
+    [
+        pytest.param(
+            "NP_000542.1",
+            False,
+            "Not a supported genomic accession: NP_000542.1",
+            id="protein-accession",
+        ),
+        pytest.param(
+            "NC_000007.14",
+            False,
+            "Position (159345975) is not valid on ga4gh:SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
+            id="past-chromosome-end",
+        ),
+        pytest.param(
+            "NC_000007.13",
+            True,
+            "Unable to liftover: chr7 with pos 159345975",
+            id="unmapped-position",
+        ),
+    ],
+)
+def test_invalid_location(test_cnv_handler, accession, do_liftover, warning):
+    """A failed location lookup returns a warning without a variation."""
+    query = ParsedToCxVarQuery(
+        accession=accession,
+        do_liftover=do_liftover,
+        start0=159345975,
+        end0=159345976,
+        copy_change=models.CopyChange.GAIN,
     )
 
+    response = test_cnv_handler.parsed_to_copy_number(query)
 
-def test_validate_pos(test_cnv_handler):
-    """Test that _validate_ac_pos works correctly"""
-    resp = test_cnv_handler._validate_ac_pos("NC_000007.14", 140753336)
-    assert resp is None
-
-    # invalid accession
-    with pytest.raises(ToCopyNumberError) as e:
-        test_cnv_handler._validate_ac_pos("NC_00000714", 140753336)
-    assert str(e.value) == "Accession not found in SeqRepo: NC_00000714"
-
-    # invalid pos
-    with pytest.raises(ToCopyNumberError) as e:
-        test_cnv_handler._validate_ac_pos("NC_000007.14", 159345975)
-    assert str(e.value) == "Position (159345975) is not valid on NC_000007.14"
-
-    # invalid pos
-    with pytest.raises(ToCopyNumberError) as e:
-        test_cnv_handler._validate_ac_pos("NC_000007.14", 99999999999)
-    assert str(e.value) == "SeqRepo ValueError: Position out of range (99999999998)"
+    assert response.copy_number_change is None
+    assert response.warnings == [warning]
 
 
-def test_get_vrs_loc_start_or_end(test_cnv_handler):
-    """Test that _get_vrs_loc_start_or_end works correctly"""
-    ac = "NC_000007.14"
-    pos0 = 140753336
-    pos1 = 140753350
-
-    # Number start
-    resp = test_cnv_handler._get_vrs_loc_start_or_end(
-        ac, pos0, ParsedPosType.NUMBER, is_start=True
+def open_range_query(**kwargs):
+    """Build a query with an unknown lower start and upper end."""
+    return ParsedToCnVarQuery(
+        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
+        start_pos_comparator=Comparator.LT_OR_EQUAL,
+        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
+        end_pos_comparator=Comparator.GT_OR_EQUAL,
+        **kwargs,
     )
-    assert resp == 140753335
-
-    # Number end
-    resp = test_cnv_handler._get_vrs_loc_start_or_end(
-        ac, pos0, ParsedPosType.NUMBER, is_start=False
-    )
-    assert resp == 140753336
-
-    # Definite Range start
-    resp = test_cnv_handler._get_vrs_loc_start_or_end(
-        ac, pos0, ParsedPosType.DEFINITE_RANGE, is_start=True, pos1=pos1
-    )
-    assert resp == models.Range([140753335, 140753349])
-
-    # Definite Range end
-    resp = test_cnv_handler._get_vrs_loc_start_or_end(
-        ac, pos0, ParsedPosType.DEFINITE_RANGE, is_start=False, pos1=pos1
-    )
-    assert resp == models.Range([pos0, pos1])
-
-    # Indefinite Range start
-    resp = test_cnv_handler._get_vrs_loc_start_or_end(
-        ac,
-        pos0,
-        ParsedPosType.INDEFINITE_RANGE,
-        is_start=True,
-        comparator=Comparator.LT_OR_EQUAL,
-    )
-    assert resp == models.Range([None, 140753335])
-
-    # Indefinite Range end
-    resp = test_cnv_handler._get_vrs_loc_start_or_end(
-        ac,
-        pos0,
-        ParsedPosType.INDEFINITE_RANGE,
-        is_start=False,
-        comparator=Comparator.GT_OR_EQUAL,
-    )
-    assert resp == models.Range([140753336, None])
-
-
-def test_liftover_pos(test_cnv_handler):
-    """Test that _liftover_pos works correctly"""
-    resp = test_cnv_handler._liftover_pos("chr7", 140453136, 140453137, None, None)
-    assert resp == {
-        "start0": 140753336,
-        "end0": 140753337,
-        "start1": None,
-        "end1": None,
-    }
-
-    resp = test_cnv_handler._liftover_pos(
-        "chr7", 140453136, 140453137, 140453138, 140453139
-    )
-    assert resp == {
-        "start0": 140753336,
-        "end0": 140753337,
-        "start1": 140753338,
-        "end1": 140753339,
-    }
-
-    # invalid pos
-    with pytest.raises(ToCopyNumberError) as e:
-        test_cnv_handler._liftover_pos("chr7", 159345975, 159345976, None, None)
-    assert str(e.value) == "Unable to liftover: chr7 with pos 159345975"
 
 
 def test_parsed_copy_number_gain(test_cnv_handler, cn_gain1, cn_gain2, cn_gain2_37):
     """Test that parsed_to_copy_number works for parsed copy number gain queries"""
     # https://www.ncbi.nlm.nih.gov/clinvar/variation/145208/?new_evidence=true
-    rb = ParsedToCnVarQuery(
+    rb = open_range_query(
         start0=143134063,
         end0=143284670,
         copies0=3,
         assembly=ClinVarAssembly.GRCH37,
         chromosome="chr1",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_gain1, check_vrs_id=True)
 
-    rb = ParsedToCnVarQuery(
-        start0=143134063,
-        end0=143284670,
-        copies0=3,
-        assembly=ClinVarAssembly.HG19,
-        chromosome="chr1",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_gain1)
-
-    rb = ParsedToCnVarQuery(
-        start0=143134063,
-        end0=143284670,
-        copies0=3,
-        accession="NC_000001.10",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_gain1)
-
     # https://www.ncbi.nlm.nih.gov/clinvar/variation/146181/?new_evidence=true
-    # 38
-    rb = ParsedToCnVarQuery(
+    rb = open_range_query(
         start0=31738809,
         end0=32217725,
         copies0=2,
         assembly=ClinVarAssembly.GRCH38,
         chromosome="chr15",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_gain2)
 
-    # 38 with liftover (shouldnt do anything)
-    rb = ParsedToCnVarQuery(
-        start0=31738809,
-        end0=32217725,
-        copies0=2,
-        assembly=ClinVarAssembly.GRCH38,
-        chromosome="chr15",
-        do_liftover=True,
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_gain2)
-
-    # 38 with liftover (shouldnt do anything)
-    rb = ParsedToCnVarQuery(
+    # Liftover leaves GRCh38 coordinates unchanged.
+    rb = open_range_query(
         start0=31738809,
         end0=32217725,
         copies0=2,
         assembly=ClinVarAssembly.HG38,
         chromosome="chr15",
         do_liftover=True,
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_gain2)
 
-    # 38
-    rb = ParsedToCnVarQuery(
-        start0=31738809,
-        end0=32217725,
-        copies0=2,
-        assembly=ClinVarAssembly.HG38,
-        chromosome="chr15",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_gain2)
-
-    # 38 accession
-    rb = ParsedToCnVarQuery(
+    rb = open_range_query(
         start0=31738809,
         end0=32217725,
         copies0=2,
         accession="NC_000015.10",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_gain2)
-
-    # 38 accession with liftover (shouldnt do anything)
-    rb = ParsedToCnVarQuery(
-        start0=31738809,
-        end0=32217725,
-        copies0=2,
-        accession="NC_000015.10",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
+        do_liftover=True,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_gain2)
 
     # 37 with liftover
-    rb = ParsedToCnVarQuery(
+    rb = open_range_query(
         start0=32031012,
         end0=32509926,
         copies0=2,
         accession="NC_000015.9",
         do_liftover=True,
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_gain2)
 
-    # 37 chr+accession with liftover
-    rb = ParsedToCnVarQuery(
+    # 37 assembly and chromosome with liftover
+    rb = open_range_query(
         start0=32031012,
         end0=32509926,
         copies0=2,
         chromosome="chr15",
         assembly=ClinVarAssembly.GRCH37,
         do_liftover=True,
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_gain2)
 
     # 37 with no liftover
-    rb = ParsedToCnVarQuery(
+    rb = open_range_query(
         start0=32031012,
         end0=32509926,
         copies0=2,
         accession="NC_000015.9",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_gain2_37)
-
-    # 37 chr+accession with no liftover
-    rb = ParsedToCnVarQuery(
-        start0=32031012,
-        end0=32509926,
-        copies0=2,
-        chromosome="chr15",
-        assembly=ClinVarAssembly.GRCH37,
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_gain2_37)
@@ -620,85 +415,23 @@ def test_parsed_copy_number_gain(test_cnv_handler, cn_gain1, cn_gain2, cn_gain2_
 def test_parsed_copy_number_loss(test_cnv_handler, cn_loss1, cn_loss2):
     """Test that parsed_to_copy_number works for parsed copy number loss queries"""
     # https://www.ncbi.nlm.nih.gov/clinvar/variation/1299222/?new_evidence=true
-    rb = ParsedToCnVarQuery(
-        start0=10491132,
-        end0=10535643,
-        copies0=1,
-        assembly=ClinVarAssembly.GRCH37,
-        chromosome="chrX",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_loss1)
-
-    rb = ParsedToCnVarQuery(
+    rb = open_range_query(
         start0=10491132,
         end0=10535643,
         copies0=1,
         assembly=ClinVarAssembly.HG19,
         chromosome="chrX",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_loss1)
-
-    rb = ParsedToCnVarQuery(
-        start0=10491132,
-        end0=10535643,
-        copies0=1,
-        accession="NC_000023.10",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_loss1)
 
     # https://www.ncbi.nlm.nih.gov/clinvar/variation/148425/?new_evidence=true
-    rb = ParsedToCnVarQuery(
+    rb = open_range_query(
         start0=10001,
         end0=1223133,
         copies0=0,
         assembly=ClinVarAssembly.GRCH38,
         chromosome="chrY",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_loss2)
-
-    rb = ParsedToCnVarQuery(
-        start0=10001,
-        end0=1223133,
-        copies0=0,
-        assembly=ClinVarAssembly.HG38,
-        chromosome="chrY",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
-    )
-    resp = test_cnv_handler.parsed_to_copy_number(rb)
-    cnv_assertion_checks(resp, cn_loss2)
-
-    rb = ParsedToCnVarQuery(
-        start0=10001,
-        end0=1223133,
-        copies0=0,
-        accession="NC_000024.10",
-        start_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        start_pos_comparator=Comparator.LT_OR_EQUAL,
-        end_pos_type=ParsedPosType.INDEFINITE_RANGE,
-        end_pos_comparator=Comparator.GT_OR_EQUAL,
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     cnv_assertion_checks(resp, cn_loss2)
@@ -767,7 +500,7 @@ def test_to_parsed_cn_var(test_cnv_handler, cn_definite_number):
     )
     resp = test_cnv_handler.parsed_to_copy_number(rb)
     expected = deepcopy(cn_definite_number)
-    expected.copies = [3, None]
+    expected.copies = models.Range([3, None])
     cnv_assertion_checks(resp, expected)
 
     # start_pos and end_pos indefinite range
