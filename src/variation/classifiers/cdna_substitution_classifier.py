@@ -31,6 +31,11 @@ class CdnaSubstitutionClassifier(Classifier):
             ],
             [
                 TokenType.GENE,
+                TokenType.PROTEIN_DUPLICATION,
+                TokenType.CDNA_SUBSTITUTION,
+            ],
+            [
+                TokenType.GENE,
                 TokenType.PROTEIN_FRAMESHIFT,
                 TokenType.CDNA_SUBSTITUTION,
             ],

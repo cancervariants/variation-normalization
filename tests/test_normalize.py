@@ -250,6 +250,92 @@ def protein_delins():
 
 
 @pytest.fixture(scope="module")
+def protein_duplication():
+    """Create test fixture for protein duplication of one residue
+    (NP_005219.2:p.His773dup).
+    """
+    params = {
+        "id": "ga4gh:VA.PpuS5Xbqkoat8rOHToYXl46bUX4WHTzo",
+        "digest": "PpuS5Xbqkoat8rOHToYXl46bUX4WHTzo",
+        "location": {
+            "id": "ga4gh:SL.BLLY98ZhGp_60b_Qf5GW_0wQ2QJUTPic",
+            "digest": "BLLY98ZhGp_60b_Qf5GW_0wQ2QJUTPic",
+            "end": 773,
+            "start": 772,
+            "sequenceReference": {
+                "type": "SequenceReference",
+                "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
+            },
+            "sequence": "H",
+            "type": "SequenceLocation",
+        },
+        "state": {
+            "length": 2,
+            "repeatSubunitLength": 1,
+            "sequence": "HH",
+            "type": "ReferenceLengthExpression",
+        },
+        "type": "Allele",
+    }
+    return models.Allele(**params)
+
+
+@pytest.fixture(scope="module")
+def protein_duplication_range():
+    """Create test fixture for protein duplication of a range of residues
+    (NP_005219.2:p.Asn771_His773dup).
+    """
+    params = {
+        "location": {
+            "end": 773,
+            "start": 770,
+            "sequenceReference": {
+                "type": "SequenceReference",
+                "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
+            },
+            "sequence": "NPH",
+            "type": "SequenceLocation",
+        },
+        "state": {
+            "length": 6,
+            "repeatSubunitLength": 3,
+            "sequence": "NPHNPH",
+            "type": "ReferenceLengthExpression",
+        },
+        "type": "Allele",
+    }
+    return models.Allele(**params)
+
+
+@pytest.fixture(scope="module")
+def protein_duplication_other_isoform():
+    """Create test fixture for protein duplication on a protein that is not the
+    MANE one (NP_872271.1:p.Glu418_Ser420dup). NP_872271.1 and NP_872270.1 are the
+    same sequence.
+    """
+    params = {
+        "location": {
+            "end": 420,
+            "start": 417,
+            "sequenceReference": {
+                "type": "SequenceReference",
+                "refgetAccession": "SQ.uzxQ2slfi_E4a9-wl0vy85AUPowWjcg8",
+            },
+            "sequence": "EAS",
+            "type": "SequenceLocation",
+        },
+        "state": {
+            "length": 6,
+            "repeatSubunitLength": 3,
+            "sequence": "EASEAS",
+            "type": "ReferenceLengthExpression",
+        },
+        "type": "Allele",
+    }
+    return models.Allele(**params)
+
+
+@pytest.fixture(scope="module")
 def cdna_deletion():
     """Create test fixture for cdna deletion range with deleted
     sequence.
@@ -991,6 +1077,70 @@ async def test_protein_deletion(test_handler, protein_deletion_np_range):
     # incorrect deleted sequence
     resp = await test_handler.normalize("EGFR L747_T751delLREA")
     assert resp.variation is None
+
+
+@pytest.mark.asyncio
+async def test_protein_duplication(
+    test_handler,
+    protein_duplication,
+    protein_duplication_range,
+    protein_duplication_other_isoform,
+):
+    """Test that Protein Duplication normalizes correctly."""
+    for q in [
+        "NP_005219.2:p.His773dup",
+        "NP_005219.2:p.(His773dup)",
+        "EGFR p.His773dup",
+        "EGFR His773dup",
+        "EGFR H773dup",
+    ]:
+        resp = await test_handler.normalize(q)
+        assertion_checks(resp, protein_duplication, check_vrs_id=True)
+
+    for q in [
+        "NP_005219.2:p.Asn771_His773dup",
+        "EGFR Asn771_His773dup",
+        "EGFR N771_H773dup",
+    ]:
+        resp = await test_handler.normalize(q)
+        assertion_checks(resp, protein_duplication_range)
+
+    # a duplication is the insertion of the same residues right after them
+    resp = await test_handler.normalize("EGFR H773_V774insH")
+    assertion_checks(resp, protein_duplication, check_vrs_id=True)
+
+    resp1 = await test_handler.normalize("ERBB2 Y772_A775dup")
+    resp2 = await test_handler.normalize("ERBB2 A775_G776insYVMA")
+    assert resp1.variation.id == resp2.variation.id
+
+    # next to a cDNA change, the protein duplication is accepted and the cDNA is used
+    resp1 = await test_handler.normalize("EGFR H773dup (c.2319_2320insCAC)")
+    resp2 = await test_handler.normalize("EGFR c.2319_2320insCAC")
+    assert resp1.variation.id == resp2.variation.id
+
+    # residue is not at that position
+    resp = await test_handler.normalize("EGFR H774dup")
+    assert resp.variation is None
+
+    # end of the range is before the start
+    resp = await test_handler.normalize("EGFR H773_N771dup")
+    assert resp.variation is None
+
+    # each end of the range is one amino acid, also next to a cDNA change
+    resp = await test_handler.normalize("EGFR HH773dup (c.2319_2320insCAC)")
+    assert resp.variation is None
+
+    # PKM1 (NP_872271.1) has EAS at 418 to 420, in an exon the MANE protein does not
+    # have. The longest other protein of PKM, NP_001193725.1, has EGS there: the same
+    # ends, another middle. The duplication stays on a protein with EAS
+    resp = await test_handler.normalize("NP_872271.1:p.Glu418_Ser420dup")
+    assertion_checks(resp, protein_duplication_other_isoform)
+
+    # M at 389 is G on NP_001193725.1
+    for q in ["NP_872271.1:p.Met389dup", "PKM M389dup"]:
+        resp = await test_handler.normalize(q)
+        assert resp.variation.location.sequence.root == "M"
+        assert resp.variation.state.sequence.root == "MM"
 
 
 @pytest.mark.asyncio
