@@ -12,7 +12,7 @@ knowledge resources.
    [install the Python library](installation.md#python-library).
 2. [Try a query](usage.md) using the local API or the Python library.
 3. [Check supported nomenclatures](supported_nomenclatures.md) and
-   [VRS compatibility](supported_vrs_versions.md) for your data.
+   [Supported GKM versions](supported_gkm_versions.md) for your data.
 4. [Browse the API reference](api/index.md) to integrate normalization into your code.
 5. To contribute to the project, follow the [contributing guide](contributing.md).
 

@@ -20,6 +20,10 @@ from hgvs.exceptions import HGVSError
 from pydantic import ValidationError
 
 from variation import __version__
+from variation.cat_vrs.protein_sequence_consequence import (
+    ProteinSequenceConsequenceService,
+    build_protein_sequence_consequence,
+)
 from variation.log_config import configure_logging
 from variation.query import QueryHandler
 from variation.schemas import NormalizeService, ServiceMeta, ToVRSService
@@ -114,7 +118,7 @@ app = FastAPI(
 def service_info() -> ServiceInfo:
     """Return GA4GH service metadata for the Variation Normalizer.
 
-    :returns: Service metadata and the VRS specification version.
+    :returns: Service metadata, including VRS and Cat-VRS specification versions.
     """
     return ServiceInfo(
         organization=ServiceOrganization(),
@@ -262,6 +266,39 @@ async def normalize(
         input_assembly=input_assembly,
         baseline_copies=baseline_copies,
         copy_change=copy_change,
+    )
+
+
+@app.get(
+    "/variation/protein_sequence_consequence",
+    summary="Describe a protein sequence change as a Cat-VRS Protein Sequence Consequence",
+    description=(
+        "The service normalizes the supplied protein HGVS or free-text expression "
+        "and uses the resulting VRS protein allele as the defining allele of the "
+        "consequence. "
+        "This endpoint uses the default HGVS duplication and deletion "
+        "mode and does not accept an `hgvs_dup_del_mode` override."
+    ),
+    response_model_exclude_none=True,
+    tags=[Tag.MAIN],
+)
+async def protein_sequence_consequence(
+    variation: Annotated[
+        str,
+        Query(
+            description="Protein HGVS or free-text expression.",
+            pattern=r"\S",
+            examples=["BRAF V600E"],
+        ),
+    ],
+) -> ProteinSequenceConsequenceService:
+    """Construct the category defined by the normalized protein allele.
+
+    :param variation: Protein HGVS or free-text expression.
+    :return: Normalizer metadata, warnings, and the consequence when eligible.
+    """
+    return await build_protein_sequence_consequence(
+        variation, query_handler.normalize_handler
     )
 
 

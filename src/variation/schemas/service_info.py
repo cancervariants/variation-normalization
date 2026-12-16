@@ -2,6 +2,7 @@
 
 from typing import Literal
 
+from ga4gh.cat_vrs import CATVRS_VERSION
 from ga4gh.vrs import VRS_VERSION
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -29,6 +30,7 @@ class SpecMetadata(BaseModel):
     """Describe the standards used by the service."""
 
     vrs_version: str = Field(default=VRS_VERSION, alias="vrsVersion")
+    cat_vrs_version: str = Field(default=CATVRS_VERSION, alias="catVrsVersion")
 
 
 class DataVersions(BaseModel):

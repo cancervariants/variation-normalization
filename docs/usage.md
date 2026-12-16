@@ -121,6 +121,73 @@ Expected response excerpt:
 }
 ```
 
+### Describe a Protein Sequence Consequence
+
+Use `protein_sequence_consequence` to describe a protein change as a
+[Cat-VRS](api/cat_vrs.md) categorical variant. Pass a protein HGVS expression
+or free text in the `variation` parameter.
+
+```shell
+curl --fail-with-body --get "${NORMALIZER_URL%/}/protein_sequence_consequence" \
+  --data-urlencode 'variation=BRAF V600E' \
+  | python3 -m json.tool --indent 2
+```
+
+For `BRAF V600E`, the defining allele has the same VRS identifier as the
+allele returned by `normalize` above. The response places it under
+`constraints[0].allele` and identifies the reference sequence as a protein.
+
+Expected response excerpt:
+
+```json
+{
+  "protein_sequence_consequence": {
+    "type": "CategoricalVariant",
+    "name": "BRAF V600E",
+    "constraints": [
+      {
+        "type": "DefiningAlleleConstraint",
+        "allele": {
+          "id": "ga4gh:VA.j4XnsLZcdzDIYa5pvvXM7t1wn9OITr0L",
+          "type": "Allele",
+          "digest": "j4XnsLZcdzDIYa5pvvXM7t1wn9OITr0L",
+          "location": {
+            "id": "ga4gh:SL.t-3DrWALhgLdXHsupI-e-M00aL3HgK3y",
+            "type": "SequenceLocation",
+            "digest": "t-3DrWALhgLdXHsupI-e-M00aL3HgK3y",
+            "sequenceReference": {
+              "type": "SequenceReference",
+              "refgetAccession": "SQ.cQvw4UsHHRRlogxbWCB8W-mKD4AraM9y",
+              "moleculeType": "protein",
+              "residueAlphabet": "aa"
+            },
+            "start": 599,
+            "end": 600,
+            "sequence": "V"
+          },
+          "state": {
+            "type": "LiteralSequenceExpression",
+            "sequence": "E"
+          }
+        },
+        "relations": [
+          {
+            "primaryCoding": {
+              "code": "translation_of",
+              "system": "http://www.sequenceontology.org"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "warnings": []
+}
+```
+
+If normalization fails or returns something other than a protein allele,
+the response omits `protein_sequence_consequence`. Check `warnings` for details.
+
 ### Explore other endpoints
 
 Open the [local interactive API documentation](http://localhost:8001/variation)
