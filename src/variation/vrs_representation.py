@@ -1,5 +1,7 @@
 """Module for generating VRS objects"""
 
+from types import MappingProxyType
+
 from cool_seq_tool.handlers import SeqRepoAccess
 from cool_seq_tool.schemas import AnnotationLayer, CoordinateType
 from ga4gh.core import ga4gh_identify
@@ -12,6 +14,14 @@ from variation.schemas.token_response_schema import (
     AltType,
 )
 from variation.utils import get_refget_accession
+
+ANNOTATION_LAYER_TO_MOLECULE_TYPE = MappingProxyType(
+    {
+        AnnotationLayer.PROTEIN: models.MoleculeType.PROTEIN,
+        AnnotationLayer.CDNA: models.MoleculeType.MRNA,
+        AnnotationLayer.GENOMIC: models.MoleculeType.GENOMIC,
+    }
+)
 
 
 class VRSRepresentation:
@@ -87,11 +97,7 @@ class VRSRepresentation:
         return models.SequenceLocation(
             sequenceReference=models.SequenceReference(
                 refgetAccession=refget_accession,
-                moleculeType={
-                    AnnotationLayer.PROTEIN: models.MoleculeType.PROTEIN,
-                    AnnotationLayer.CDNA: models.MoleculeType.MRNA,
-                    AnnotationLayer.GENOMIC: models.MoleculeType.GENOMIC,
-                }[annotation_layer],
+                moleculeType=ANNOTATION_LAYER_TO_MOLECULE_TYPE[annotation_layer],
             ),
             start=start,
             end=end,
