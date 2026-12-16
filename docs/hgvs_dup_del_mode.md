@@ -15,7 +15,10 @@ For Copy Number Change, `copy_change` defaults to loss for a deletion and gain
 for a duplication. For Copy Number Count, the count is `baseline_copies - 1`
 for a deletion and `baseline_copies + 1` for a duplication.
 
-The `/to_vrs` endpoint uses the default mode.
+The `/to_vrs`, `/canonical_allele`, and `/protein_sequence_consequence` endpoints
+use the default mode. A [Canonical Allele](api/cat_vrs.md#canonical-allele)
+requires a genomic or coding transcript allele. A copy number change cannot define it.
+Only a protein allele can define a [Protein Sequence Consequence](api/cat_vrs.md#protein-sequence-consequence).
 
 The `/normalize` endpoint accepts `default`, `copy_number_count`, `copy_number_change`,
 and `allele`.

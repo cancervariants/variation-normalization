@@ -3,6 +3,7 @@
 from enum import Enum
 from typing import Literal
 
+from cool_seq_tool.schemas import AnnotationLayer
 from pydantic import BaseModel, StrictStr
 
 from variation.schemas.token_response_schema import GeneToken, Token
@@ -55,6 +56,14 @@ class ClassificationType(str, Enum):
     GENOMIC_DUPLICATION = "genomic_duplication"
     GENOMIC_DUPLICATION_AMBIGUOUS = "genomic_duplication_ambiguous"
     AMPLIFICATION = "amplification"
+
+    @property
+    def annotation_layer(self) -> AnnotationLayer | None:
+        """Return the annotation layer named by the classification prefix.
+
+        :return: Protein, cDNA, or genomic layer, or None for an unqualified classification.
+        """
+        return AnnotationLayer.__members__.get(self.name.partition("_")[0])
 
 
 class Classification(BaseModel):

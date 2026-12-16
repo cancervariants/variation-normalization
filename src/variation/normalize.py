@@ -1,10 +1,11 @@
-"""Module for Variation Normalization."""
+"""Normalize variation expressions and annotate the selected VRS allele."""
 
 import datetime
 from typing import Literal
 from urllib.parse import unquote
 
 from cool_seq_tool.handlers import SeqRepoAccess
+from cool_seq_tool.schemas import AnnotationLayer
 from cool_seq_tool.sources import UtaDatabase
 from ga4gh.vrs import models
 
@@ -32,8 +33,19 @@ from variation.utils import get_vrs_loc_seq, update_warnings_for_no_resp
 from variation.validate import Validate
 
 
+def _accession_sort_key(accession: str | None) -> tuple[str, int]:
+    """Build a sort key for translations with the same priority.
+
+    :param accession: Original accession, optionally followed by a version.
+    :return: Accession name and numeric version. A missing name sorts as an
+        empty string. Missing or nonnumeric versions sort as zero.
+    """
+    name, _, version = (accession or "").partition(".")
+    return name, int(version) if version.isdecimal() else 0
+
+
 class Normalize(ToVRS):
-    """The Normalize class used to normalize a given variation."""
+    """Select a normalized VRS variation from validated translations."""
 
     def __init__(
         self,
@@ -66,16 +78,14 @@ class Normalize(ToVRS):
     def _get_priority_translation_result(
         translations: list[TranslationResult], ac_status: VrsSeqLocAcStatus
     ) -> TranslationResult | None:
-        """Get prioritized translation result. Tries to find translation results with
-        the same `vrs_seq_loc_ac_status` as `ac_status`. If more than one translation
-        result is found, will try to find translation result where `og_ac` (original
-        accession used to get the translation) is the same as `vrs_seq_loc_ac`. If not
-        found, will sort the translations and return the first translation result in
-        the list
+        """Select a translation with the requested accession status.
 
-        :param translations: List of translation results
-        :param ac_status: Accession status to filter by
-        :return: Prioritized translation result with `ac_status` if found. Else, `None`
+        Prefer translations that retain the original accession. Break ties by
+        descending accession name and numeric version.
+
+        :param translations: Candidate translations for the expression.
+        :param ac_status: Required status of the sequence location accession.
+        :return: Preferred translation, or ``None`` if none match.
         """
         preferred_translations = [
             t for t in translations if t.vrs_seq_loc_ac_status == ac_status
@@ -87,7 +97,7 @@ class Normalize(ToVRS):
         # We must be consistent in what we return in /normalize
         if len_preferred_translations > 1:
             preferred_translations.sort(
-                key=lambda t: (t.og_ac.split(".")[0], int(t.og_ac.split(".")[1])),
+                key=lambda t: _accession_sort_key(t.og_ac),
                 reverse=True,
             )
             og_ac_preferred_match = (
@@ -145,26 +155,28 @@ class Normalize(ToVRS):
         variation: dict,
         priority_translation_result: TranslationResult,
     ) -> str | None:
-        """Get reference sequence for a Sequence Location
+        """Fetch the reference sequence for an allele or copy number location.
 
-        Does not support:
-        - Ambiguous genomic deletions or duplications
-        - Amplifications
-        - Variations that are not Allele or Copy Number
+        Skip amplifications and ambiguous genomic deletions or duplications.
 
-        :param validation_summary: Validation summary for classification containing
-            valid and invalid results
-        :param variation: VRS Variation object
-        :param priority_translation_result: Prioritized translation result
-        :return: Reference sequence for a sequence location if found
+        :param validation_summary: Validation results with at least one valid result.
+        :param variation: VRS variation containing the location coordinates.
+        :param priority_translation_result: Translation supplying the reference accession.
+        :return: Reference sequence, or ``None`` if the accession or sequence is
+            unavailable or the location is unsupported.
         """
         valid_result = validation_summary.valid_results[0]
         classification_type = valid_result.classification.classification_type
-        if classification_type not in {
-            ClassificationType.GENOMIC_DELETION_AMBIGUOUS,
-            ClassificationType.GENOMIC_DUPLICATION_AMBIGUOUS,
-            ClassificationType.AMPLIFICATION,
-        } and variation["type"] in {"Allele", "CopyNumberChange", "CopyNumberCount"}:
+        if (
+            classification_type
+            not in {
+                ClassificationType.GENOMIC_DELETION_AMBIGUOUS,
+                ClassificationType.GENOMIC_DUPLICATION_AMBIGUOUS,
+                ClassificationType.AMPLIFICATION,
+            }
+            and variation["type"] in {"Allele", "CopyNumberChange", "CopyNumberCount"}
+            and priority_translation_result.vrs_seq_loc_ac
+        ):
             return get_vrs_loc_seq(
                 self.seqrepo_access,
                 priority_translation_result.vrs_seq_loc_ac,
@@ -181,21 +193,24 @@ class Normalize(ToVRS):
         | None = None,
         baseline_copies: int | None = None,
         copy_change: models.CopyChange | None = None,
+        *,
+        annotate_sequence_reference: bool = False,
     ) -> NormalizeService:
-        """Normalize and translate a HGVS, gnomAD VCF or Free Text description on GRCh37
-        or GRCh38 assembly to a VRS variation. Performs fully-justfied allele
-        normalization. Will liftover to GRCh38 (if necessary) and align to a priority
-        transcript. Will make inferences about the query.
+        """Normalize a variation expression to a single VRS variation.
 
-        :param q: HGVS, gnomAD VCF or Free Text description on GRCh37 or GRCh38 assembly
-        :param hgvs_dup_del_mode: This parameter determines how to interpret HGVS
-            dup/del expressions in VRS.
-        :param input_assembly: Assembly used for `q`. Only used when `q` is using
-            genomic free text or gnomad vcf format
-        :param baseline_copies: Baseline copies for HGVS duplications and deletions
-        :param copy_change: The copy change for HGVS duplications and deletions
-            represented as Copy Number Change Variation.
-        :return: NormalizeService with variation and warnings
+        Apply fully justified allele normalization, lift over to GRCh38, and
+        select a preferred transcript where applicable.
+
+        :param q: HGVS, gnomAD VCF, or free-text expression.
+        :param hgvs_dup_del_mode: How to represent HGVS duplications and deletions.
+        :param input_assembly: GRCh37 or GRCh38 for genomic free text and gnomAD VCF.
+        :param baseline_copies: Baseline copy count required for copy number count mode.
+        :param copy_change: Copy change for duplications and deletions in copy number
+            change mode.
+        :param annotate_sequence_reference: Set ``moleculeType`` and ``residueAlphabet``
+            on the allele's sequence reference using the selected translation's
+            annotation layer.
+        :return: Service metadata, warnings, and the variation if normalization succeeds.
         """
         label = q.strip()
         variation = None
@@ -221,8 +236,9 @@ class Normalize(ToVRS):
         hgvs_dup_del_mode, warning = self.get_hgvs_dup_del_mode(
             tokens, hgvs_dup_del_mode=hgvs_dup_del_mode, baseline_copies=baseline_copies
         )
-        if warning:
-            warnings.append(warning)
+        if hgvs_dup_del_mode is None:
+            if warning:
+                warnings.append(warning)
             update_warnings_for_no_resp(label, warnings)
             params["warnings"] = warnings
             return NormalizeService(**params)
@@ -244,6 +260,8 @@ class Normalize(ToVRS):
             return NormalizeService(**params)
 
         variation = None
+        annotation_layer = None
+        translation_result = None
         if validation_summary.valid_results:
             # Get translated VRS representations for valid results
             translations, warnings = await self.get_translations(
@@ -262,21 +280,23 @@ class Normalize(ToVRS):
                         translations, ac_status
                     )
                     if translation_result:
+                        selected_classification = (
+                            translation_result.validation_result.classification
+                        )
+                        annotation_layer = (
+                            selected_classification.classification_type.annotation_layer
+                        )
                         if (
                             translation_result.vrs_seq_loc_ac_status
                             == VrsSeqLocAcStatus.NA
+                            and annotation_layer
+                            in {AnnotationLayer.PROTEIN, AnnotationLayer.CDNA}
                         ):
-                            classification_type = translation_result.validation_result.classification.classification_type.value
-                            if classification_type.startswith(("protein", "cdna")):
-                                # Only supports protein/cDNA at the moment
-                                warnings.append("Unable to find MANE representation")
+                            warnings.append("Unable to find MANE representation")
                         break
 
-                try:
+                if translation_result and translation_result.vrs_variation:
                     variation = translation_result.vrs_variation
-                except AttributeError as e:
-                    warnings.append(str(e))
-                else:
                     variation["location"]["sequence"] = self._get_location_seq(
                         validation_summary, variation, translation_result
                     )
@@ -291,4 +311,25 @@ class Normalize(ToVRS):
 
         params["variation"] = variation
         params["warnings"] = warnings
-        return NormalizeService(**params)
+        response = NormalizeService(**params)
+        vrs_variation = response.variation
+        # If /to_vrs also needs these fields, use the translator's output annotation
+        # layer when constructing the allele. Both paths can then avoid an alias lookup.
+        if (
+            annotate_sequence_reference
+            and isinstance(vrs_variation, models.Allele)
+            and isinstance(vrs_variation.location, models.SequenceLocation)
+        ):
+            sequence_reference = vrs_variation.location.sequenceReference
+            if isinstance(sequence_reference, models.SequenceReference):
+                if annotation_layer == AnnotationLayer.PROTEIN:
+                    sequence_reference.moleculeType = models.MoleculeType.PROTEIN
+                    sequence_reference.residueAlphabet = models.ResidueAlphabet.AA
+                elif annotation_layer == AnnotationLayer.CDNA:
+                    sequence_reference.moleculeType = models.MoleculeType.MRNA
+                    sequence_reference.residueAlphabet = models.ResidueAlphabet.NA
+                elif annotation_layer == AnnotationLayer.GENOMIC:
+                    sequence_reference.moleculeType = models.MoleculeType.GENOMIC
+                    sequence_reference.residueAlphabet = models.ResidueAlphabet.NA
+
+        return response
