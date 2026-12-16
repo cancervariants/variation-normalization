@@ -17,6 +17,7 @@ def kit_amplification():
             "id": "ga4gh:SL.2xCHxtZBqOXxl4W4ACxq9Um4FqcqZKxL",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.iy7Zfceb5_VGtTQzJ-v5JpPbpeifHD_V",
             },
             "start": 55599320,

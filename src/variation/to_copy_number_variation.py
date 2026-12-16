@@ -499,7 +499,9 @@ class ToCopyNumberVariation(ToVRS):
         )
 
         seq_loc = models.SequenceLocation(
-            sequenceReference=models.SequenceReference(refgetAccession=sequence),
+            sequenceReference=models.SequenceReference(
+                moleculeType=models.MoleculeType.GENOMIC, refgetAccession=sequence
+            ),
             start=start_vrs,
             end=end_vrs,
             sequence=get_vrs_loc_seq(
@@ -697,7 +699,8 @@ class ToCopyNumberVariation(ToVRS):
                         else:
                             vrs_location = models.SequenceLocation(
                                 sequenceReference=models.SequenceReference(
-                                    refgetAccession=seq_id[0].split("ga4gh:")[-1]
+                                    moleculeType=models.MoleculeType.GENOMIC,
+                                    refgetAccession=seq_id[0].split("ga4gh:")[-1],
                                 ),
                                 start=start - 1,
                                 end=end,

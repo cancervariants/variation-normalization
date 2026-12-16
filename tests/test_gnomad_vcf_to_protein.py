@@ -22,6 +22,7 @@ def mmel1_l30m():
             "start": 29,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.iQ8F_pnsiQOLohiV2qh3OWRZiftUt8jZ",
             },
             "sequence": "L",
@@ -42,6 +43,7 @@ def cdk11a_e314del():
             "start": 308,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.N728VSRRMHJ1SrhJgKqJOCaa3l5Z4sqm",
             },
             "sequence": "EEEEEEEEEEEEE",
@@ -67,6 +69,7 @@ def protein_insertion2():
             "start": 25,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.qgIh8--4F6IpxRwX_lVtD2BhepH5B5Ef",
             },
             "type": "SequenceLocation",
@@ -85,6 +88,7 @@ def atad3a_loc():
         "start": 6,
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "protein",
             "refgetAccession": "SQ.MHPOY_7fv8V9SktyvaTxulVFSK6XCxM8",
         },
         "sequence": "I",
@@ -161,6 +165,7 @@ def kras_g12d():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.fytWhQSNGnA-86vDiQCxTSzgkk_WfQRS",
             },
             "start": 11,
@@ -183,6 +188,7 @@ def multi_nuc_sub_pos():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.HtNf7YrmmFih3cwRwYMlylPFMAs7-l9B",
             },
             "start": 242,
@@ -205,6 +211,7 @@ def multi_nuc_sub_neg():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.bg8P_l39rOUQVLwsW3Dme-946Od8-3rB",
             },
             "start": 235,
@@ -225,6 +232,7 @@ def delins_pos():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
             },
             "start": 746,
@@ -245,6 +253,7 @@ def delins_neg():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.aDZLb9cs0cYskMKDIK-AXhaevHRA86JS",
             },
             "start": 239,
@@ -265,6 +274,7 @@ def pik3r1_deletion():
             "start": 570,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.jwl0YkGsFI99ObXiyutSbGP4K8D_yi5K",
             },
             "sequence": "IQL",
@@ -285,6 +295,7 @@ def cdkn2a_substitution():
             "start": 57,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.ezr7VxeJXsAWsbni4UYOKyGUTjD82dIY",
             },
             "sequence": "R",
@@ -305,6 +316,7 @@ def cftr_deletion():
             "start": 507,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.AvhcyzQ2F9LxMY9D2t9xngz49OPU6yRn",
             },
             "sequence": "F",
@@ -330,6 +342,7 @@ def egfr_del():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
             },
             "start": 745,

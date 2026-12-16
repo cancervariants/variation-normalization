@@ -11,6 +11,7 @@ protein_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.ZJwurRo2HLY018wghYjDKSfIlEH0Y8At",
                   },
                 "type": "SequenceLocation",
@@ -26,6 +27,7 @@ protein_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.cQvw4UsHHRRlogxbWCB8W-mKD4AraM9y",
                   },
                 "type": "SequenceLocation",
@@ -41,6 +43,7 @@ protein_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.lKdPZpuT-VNvRuKDjsUItNgutfWYgWQd",
                   },
                 "type": "SequenceLocation",
@@ -56,6 +59,7 @@ protein_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.0Q-SgJX1V3seUUIu3qVUtEa55CQsGmEU",
                   },
                 "type": "SequenceLocation",
@@ -75,6 +79,7 @@ protein_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.cQvw4UsHHRRlogxbWCB8W-mKD4AraM9y",
                   },
                 "type": "SequenceLocation",
@@ -97,6 +102,7 @@ protein_stop_gain:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
                   },
                 "type": "SequenceLocation",
@@ -116,6 +122,7 @@ protein_stop_gain:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
                   },
                 "type": "SequenceLocation",
@@ -135,6 +142,7 @@ protein_stop_gain:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
                   },
                 "type": "SequenceLocation",
@@ -154,6 +162,7 @@ protein_stop_gain:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.OBQRUmiVewAVPYXV5ACyxczHF1Q4YGOm",
                   },
                 "type": "SequenceLocation",
@@ -176,6 +185,7 @@ protein_reference_agree:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
                   },
                 "type": "SequenceLocation",
@@ -195,6 +205,7 @@ protein_reference_agree:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
                   },
                 "type": "SequenceLocation",
@@ -214,6 +225,7 @@ protein_reference_agree:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
                   },
                 "type": "SequenceLocation",
@@ -236,6 +248,7 @@ cdna_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.jkiXxxRjK7uTMiW2KQFjpgvF3VQi-HhX",
                   },
                 "type": "SequenceLocation",
@@ -255,6 +268,7 @@ cdna_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.VTW7KhA6-0s3_nxgkGq05eUGiDFnItW0",
                   },
                 "type": "SequenceLocation",
@@ -279,6 +293,7 @@ genomic_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.IW78mgV5Cqf6M24hy52hPjyyo5tCCd86",
                   },
                 "type": "SequenceLocation",
@@ -298,6 +313,7 @@ genomic_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.IW78mgV5Cqf6M24hy52hPjyyo5tCCd86",
                   },
                 "type": "SequenceLocation",
@@ -317,6 +333,7 @@ genomic_substitution:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.IW78mgV5Cqf6M24hy52hPjyyo5tCCd86",
                   },
                 "type": "SequenceLocation",
@@ -339,6 +356,7 @@ cdna_reference_agree:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.jkiXxxRjK7uTMiW2KQFjpgvF3VQi-HhX",
                   },
                 "type": "SequenceLocation",
@@ -361,6 +379,7 @@ genomic_reference_agree:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.IW78mgV5Cqf6M24hy52hPjyyo5tCCd86",
                   },
                 "type": "SequenceLocation",
@@ -380,6 +399,7 @@ genomic_reference_agree:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
                   },
                 "type": "SequenceLocation",
@@ -395,6 +415,7 @@ genomic_reference_agree:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.IW78mgV5Cqf6M24hy52hPjyyo5tCCd86",
                   },
                 "type": "SequenceLocation",
@@ -417,6 +438,7 @@ protein_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.OWicZUhcw_9nRH2SQjawk7BAEkrUIe__",
                   },
                 "type": "SequenceLocation",
@@ -436,6 +458,7 @@ protein_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.fuC5BAgMxoOgTKKQTpwtT807ZVF2-zdF",
                   },
                 "type": "SequenceLocation",
@@ -451,6 +474,7 @@ protein_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.AF1UFydIo02-bMplonKSfxlWY2q6ze3m",
                   },
                 "type": "SequenceLocation",
@@ -466,6 +490,7 @@ protein_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.attSSnFSyeB6FFNsZL1uulpdISBVBuXQ",
                   },
                 "type": "SequenceLocation",
@@ -481,6 +506,7 @@ protein_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.gWQeaH0zeaCffRawhGhXkDeP3ZcPIlyF",
                   },
                 "type": "SequenceLocation",
@@ -496,6 +522,7 @@ protein_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.9DqU06SJwLX1WjvlmcZFBZAbRFojVMpp",
                   },
                 "type": "SequenceLocation",
@@ -511,6 +538,7 @@ protein_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.oDpVzgNlz91eIwDnT1Boi7vgtCMdhKG8",
                   },
                 "type": "SequenceLocation",
@@ -533,6 +561,7 @@ cdna_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.Djq77klvL3m3p0xzraFfQPyuFhFgN_9w",
                   },
                 "type": "SequenceLocation",
@@ -552,6 +581,7 @@ cdna_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.guuEF-tM_kFZodRliLEI35w_k-DqTaDs",
                   },
                 "type": "SequenceLocation",
@@ -571,6 +601,7 @@ cdna_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.v_QTc1p-MUYdgrRv4LMT6ByXIOsdw3C_",
                   },
                 "type": "SequenceLocation",
@@ -593,6 +624,7 @@ genomic_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.IW78mgV5Cqf6M24hy52hPjyyo5tCCd86",
                   },
                 "type": "SequenceLocation",
@@ -612,6 +644,7 @@ genomic_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.IW78mgV5Cqf6M24hy52hPjyyo5tCCd86",
                   },
                 "type": "SequenceLocation",
@@ -627,6 +660,7 @@ genomic_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
                   },
                 "type": "SequenceLocation",
@@ -646,6 +680,7 @@ genomic_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
                   },
                 "type": "SequenceLocation",
@@ -665,6 +700,7 @@ genomic_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
                   },
                 "type": "SequenceLocation",
@@ -680,6 +716,7 @@ genomic_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.VNBualIltAyi2AI_uXcKU7M9XUOuA7MS",
                   },
                 "type": "SequenceLocation",
@@ -699,6 +736,7 @@ genomic_delins:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.AjWXsI7AkTK35XW9pgd3UbjpC3MAevlz",
                   },
                 "start": 7578457,
@@ -727,6 +765,7 @@ protein_deletion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
                   },
                 "type": "SequenceLocation",
@@ -752,6 +791,7 @@ protein_deletion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
                   },
                 "type": "SequenceLocation",
@@ -777,6 +817,7 @@ protein_deletion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
                   },
                 "type": "SequenceLocation",
@@ -798,6 +839,7 @@ protein_deletion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.OWicZUhcw_9nRH2SQjawk7BAEkrUIe__",
                   },
                 "type": "SequenceLocation",
@@ -826,6 +868,7 @@ protein_duplication:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
                   },
                 "type": "SequenceLocation",
@@ -851,6 +894,7 @@ protein_duplication:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
                   },
                 "type": "SequenceLocation",
@@ -872,6 +916,7 @@ protein_duplication:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.OWicZUhcw_9nRH2SQjawk7BAEkrUIe__",
                   },
                 "type": "SequenceLocation",
@@ -900,6 +945,7 @@ cdna_deletion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.3Ob8qgT17gn62p5Yhdy5yoCacMqHcGBG",
                   },
                 "type": "SequenceLocation",
@@ -928,6 +974,7 @@ genomic_deletion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.VNBualIltAyi2AI_uXcKU7M9XUOuA7MS",
                   },
                 "type": "SequenceLocation",
@@ -953,6 +1000,7 @@ genomic_deletion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.VNBualIltAyi2AI_uXcKU7M9XUOuA7MS",
                   },
                 "type": "SequenceLocation",
@@ -983,6 +1031,7 @@ protein_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
                   },
                 "type": "SequenceLocation",
@@ -1002,6 +1051,7 @@ protein_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.ZJwurRo2HLY018wghYjDKSfIlEH0Y8At",
                   },
                 "type": "SequenceLocation",
@@ -1023,6 +1073,7 @@ protein_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.0Q-SgJX1V3seUUIu3qVUtEa55CQsGmEU",
                   },
                 "type": "SequenceLocation",
@@ -1044,6 +1095,7 @@ protein_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.lKdPZpuT-VNvRuKDjsUItNgutfWYgWQd",
                   },
                 "type": "SequenceLocation",
@@ -1065,6 +1117,7 @@ protein_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.cQvw4UsHHRRlogxbWCB8W-mKD4AraM9y",
                   },
                 "type": "SequenceLocation",
@@ -1093,6 +1146,7 @@ cdna_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.jj1RAXMGdOU-D39IRYnDX_fXcM7LQvb6",
                   },
                 "type": "SequenceLocation",
@@ -1118,6 +1172,7 @@ cdna_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "mRNA",
                     "refgetAccession": "SQ.jj1RAXMGdOU-D39IRYnDX_fXcM7LQvb6",
                   },
                 "type": "SequenceLocation",
@@ -1140,6 +1195,7 @@ genomic_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.XOgHwwR3Upfp5sZYk6ZKzvV25a4RBVu8",
                   },
                 "start": 30051592,
@@ -1165,6 +1221,7 @@ genomic_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.XOgHwwR3Upfp5sZYk6ZKzvV25a4RBVu8",
                   },
                 "start": 30051592,
@@ -1186,6 +1243,7 @@ genomic_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.7B7SHsmchAR0dFcDCuSFjJAo7tX87krQ",
                   },
                 "start": 30051593,
@@ -1205,6 +1263,7 @@ genomic_insertion:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.AjWXsI7AkTK35XW9pgd3UbjpC3MAevlz",
                   },
                 "start": 7572948,
@@ -1231,6 +1290,7 @@ genomic_deletion_ambiguous:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
                   },
                 "start": [null, 31120495],
@@ -1250,6 +1310,7 @@ genomic_deletion_ambiguous:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
                   },
                 "start": [null, 31138612],
@@ -1269,6 +1330,7 @@ genomic_deletion_ambiguous:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.pnAqCRBrTsUoBghSD1yp_jXWSmlbdh4g",
                   },
                 "start": [null, 110104899],
@@ -1288,6 +1350,7 @@ genomic_deletion_ambiguous:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.8_liLu1aycC0tPQPFmUaGXJLDs5SbPZ5",
                   },
                 "start": [null, 14076801],
@@ -1309,6 +1372,7 @@ genomic_duplication:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
                   },
                 "start": 49531260,
@@ -1334,6 +1398,7 @@ genomic_duplication:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.yC_0RBj3fgBlvgyAuycbzdubtLxq-rE0",
                   },
                 "start": 2087937,
@@ -1363,6 +1428,7 @@ genomic_duplication_ambiguous:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
                   },
                 "start": [31060226, 31100350],
@@ -1382,6 +1448,7 @@ genomic_duplication_ambiguous:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
                   },
                 "start": [null, 154021811],
@@ -1401,6 +1468,7 @@ genomic_duplication_ambiguous:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.-A1QmD_MatoqxvgVxBLZTONHz9-c7nQo",
                   },
                 "start": [null, 30417575],
@@ -1423,6 +1491,7 @@ amplification:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "genomic",
                     "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
                   },
                 "start": 140713327,

@@ -1,5 +1,7 @@
 """Module for generating VRS objects"""
 
+from types import MappingProxyType
+
 from cool_seq_tool.handlers import SeqRepoAccess
 from cool_seq_tool.schemas import AnnotationLayer, CoordinateType
 from ga4gh.core import ga4gh_identify
@@ -12,6 +14,14 @@ from variation.schemas.token_response_schema import (
     AltType,
 )
 from variation.utils import get_refget_accession
+
+ANNOTATION_LAYER_TO_MOLECULE_TYPE = MappingProxyType(
+    {
+        AnnotationLayer.PROTEIN: models.MoleculeType.PROTEIN,
+        AnnotationLayer.CDNA: models.MoleculeType.MRNA,
+        AnnotationLayer.GENOMIC: models.MoleculeType.GENOMIC,
+    }
+)
 
 
 class VRSRepresentation:
@@ -74,17 +84,20 @@ class VRSRepresentation:
         refget_accession: str,
         start: int | models.Range,
         end: int | models.Range,
-    ) -> models.Location:
+        annotation_layer: AnnotationLayer,
+    ) -> models.SequenceLocation:
         """Return VRS location
 
         :param refget_accession: Refget accession (SQ.)
         :param start: start pos
         :param end: end pos
+        :param annotation_layer: Annotation layer of the output sequence
         :return: VRS Location model
         """
         return models.SequenceLocation(
             sequenceReference=models.SequenceReference(
-                refgetAccession=refget_accession
+                refgetAccession=refget_accession,
+                moleculeType=ANNOTATION_LAYER_TO_MOLECULE_TYPE[annotation_layer],
             ),
             start=start,
             end=end,
@@ -95,6 +108,7 @@ class VRSRepresentation:
         ac: str,
         start: int | models.Range,
         end: int | models.Range,
+        annotation_layer: AnnotationLayer,
         sstate: models.LiteralSequenceExpression | models.ReferenceLengthExpression,
         alt_type: AltType,
         errors: list[str],
@@ -105,6 +119,7 @@ class VRSRepresentation:
         :param ac: Accession
         :param start: start pos
         :param end: end pos
+        :param annotation_layer: Annotation layer of the output sequence
         :param sstate: State
         :param alt_type: Type of alteration
         :param errors: List of errors
@@ -116,7 +131,9 @@ class VRSRepresentation:
             return None
 
         try:
-            location = self.get_sequence_loc(refget_accession, start, end)
+            location = self.get_sequence_loc(
+                refget_accession, start, end, annotation_layer
+            )
         except ValueError as e:
             errors.append(f"Unable to get sequence location: {e}")
             return None
@@ -228,5 +245,12 @@ class VRSRepresentation:
 
         sstate = models.LiteralSequenceExpression(sequence=state)
         return self.vrs_allele(
-            ac, new_start, new_end, sstate, alt_type, errors, extensions=extensions
+            ac,
+            new_start,
+            new_end,
+            coordinate,
+            sstate,
+            alt_type,
+            errors,
+            extensions=extensions,
         )

@@ -386,7 +386,8 @@ class GnomadVcfToProteinVariation:
         variation = models.Allele(
             location=models.SequenceLocation(
                 sequenceReference=models.SequenceReference(
-                    refgetAccession=ga4gh_seq_id[0].split("ga4gh:")[-1]
+                    moleculeType=models.MoleculeType.PROTEIN,
+                    refgetAccession=ga4gh_seq_id[0].split("ga4gh:")[-1],
                 ),
                 start=aa_start_pos,
                 end=aa_end_pos,

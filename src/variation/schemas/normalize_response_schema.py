@@ -92,6 +92,7 @@ class NormalizeService(ServiceResponse):
                         "start": 599,
                         "sequenceReference": {
                             "type": "SequenceReference",
+                            "moleculeType": "protein",
                             "refgetAccession": "SQ.cQvw4UsHHRRlogxbWCB8W-mKD4AraM9y",
                         },
                         "type": "SequenceLocation",

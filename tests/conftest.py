@@ -98,6 +98,7 @@ def braf_ncbi_seq_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
         },
         "start": 140713327,
@@ -114,6 +115,7 @@ def prpf8_ncbi_seq_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.dLZ15tNO1Ur0IcGjwc3Sdi_0A6Yf4zm7",
         },
         "start": 1650628,
@@ -133,6 +135,7 @@ def braf_600loc():
         "start": 599,
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "protein",
             "refgetAccession": "SQ.cQvw4UsHHRRlogxbWCB8W-mKD4AraM9y",
         },
         "sequence": "V",
@@ -163,6 +166,7 @@ def vhl_reference_agree():
             "start": 60,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
             },
             "sequence": "P",
@@ -188,6 +192,7 @@ def protein_insertion():
             "start": 770,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
             },
             "type": "SequenceLocation",
@@ -209,6 +214,7 @@ def protein_deletion_np_range():
             "start": 754,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.AF1UFydIo02-bMplonKSfxlWY2q6ze3m",
             },
             "sequence": "LRENT",
@@ -234,6 +240,7 @@ def braf_v600e_genomic_sub():
             "start": 140753335,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
             },
             "sequence": "A",
@@ -254,6 +261,7 @@ def genomic_dup1_seq_loc_normalized():
         "digest": digest,
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
         },
         "sequence": "GG",
@@ -274,6 +282,7 @@ def genomic_dup1_seq_loc_not_normalized():
         "digest": digest,
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
         },
         "start": 49531261,
@@ -303,6 +312,7 @@ def genomic_dup2_seq_loc_normalized():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": 33211289,
@@ -329,6 +339,7 @@ def genomic_del3_dup3_loc_not_normalized():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": [31060226, 31100350],
@@ -343,6 +354,7 @@ def genomic_dup4_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.-A1QmD_MatoqxvgVxBLZTONHz9-c7nQo",
         },
         "start": [None, 30417575],
@@ -357,6 +369,7 @@ def genomic_dup5_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": [None, 154021811],
@@ -371,6 +384,7 @@ def genomic_dup6_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": 154021811,
@@ -385,6 +399,7 @@ def genomic_del1_seq_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
         },
         "start": 10149810,
@@ -427,6 +442,7 @@ def genomic_del2_seq_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
         },
         "sequence": "ATGTTGACGGACAGCCTAT",
@@ -469,6 +485,7 @@ def genomic_del4_seq_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": [None, 31120495],
@@ -483,6 +500,7 @@ def genomic_del5_seq_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": [None, 18575353],
@@ -497,6 +515,7 @@ def genomic_del6_seq_loc():
     return {
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.0iKlIQk2oZLoeOG9P1riRU6hvL5Ux8TV",
         },
         "start": 133462763,
@@ -513,6 +532,7 @@ def grch38_genomic_insertion_seq_loc():
         "start": 39724731,
         "sequenceReference": {
             "type": "SequenceReference",
+            "moleculeType": "genomic",
             "refgetAccession": "SQ.dLZ15tNO1Ur0IcGjwc3Sdi_0A6Yf4zm7",
         },
         "sequence": "TACGTGATGGCT",

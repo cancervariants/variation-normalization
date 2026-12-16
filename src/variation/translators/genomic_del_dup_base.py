@@ -2,7 +2,7 @@
 
 from typing import NamedTuple
 
-from cool_seq_tool.schemas import CoordinateType, ManeGeneData
+from cool_seq_tool.schemas import AnnotationLayer, CoordinateType, ManeGeneData
 from ga4gh.vrs import models
 from pydantic import StrictInt, StrictStr, ValidationError
 
@@ -118,6 +118,7 @@ class GenomicDelDupTranslator(Translator):
         vrs_seq_loc_ac_status = VrsSeqLocAcStatus.NA
         coordinate_type = CoordinateType.RESIDUE
         mane_genes = None
+        annotation_layer = AnnotationLayer.GENOMIC
 
         if do_liftover or endpoint_name == Endpoint.NORMALIZE:
             errors = []
@@ -220,6 +221,7 @@ class GenomicDelDupTranslator(Translator):
             if mane:
                 # mane is 0 - based, but we are using residue
                 ac = mane.refseq
+                annotation_layer = AnnotationLayer.CDNA
                 vrs_seq_loc_ac_status = mane.status
                 pos0 = mane.pos[0] + mane.coding_start_site
                 pos1 = mane.pos[1] + mane.coding_start_site
@@ -246,9 +248,9 @@ class GenomicDelDupTranslator(Translator):
         if not refget_accession:
             return None
 
-        seq_loc = self.vrs.get_sequence_loc(refget_accession, start, end).model_dump(
-            exclude_none=True
-        )
+        seq_loc = self.vrs.get_sequence_loc(
+            refget_accession, start, end, annotation_layer
+        ).model_dump(exclude_none=True)
 
         if endpoint_name == Endpoint.NORMALIZE:
             vrs_variation = self.hgvs_dup_del_mode.interpret_variation(

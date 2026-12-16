@@ -24,7 +24,7 @@ async def test_equivalent_protein_expressions(test_query_handler: QueryHandler) 
 
     sequence_reference = vrs_variation.location.sequenceReference
     assert isinstance(sequence_reference, models.SequenceReference)
-    assert sequence_reference.moleculeType is None
+    assert sequence_reference.moleculeType == models.MoleculeType.PROTEIN
     assert sequence_reference.residueAlphabet is None
 
     expected_allele = vrs_variation.model_dump(mode="json", exclude_none=True)

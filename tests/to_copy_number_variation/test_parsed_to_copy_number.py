@@ -34,6 +34,7 @@ def cn_gain1():
             "digest": loc_digest,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
             },
             "start": [None, 143134062],
@@ -55,6 +56,7 @@ def cn_gain2():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.AsXvWL1-2i5U_buw6_niVIxD6zTbAuS6",
             },
             "start": [None, 31738808],
@@ -76,6 +78,7 @@ def cn_gain2_37():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.zIMZb3Ft7RdWa5XYq0PxIlezLY2ccCgt",
             },
             "start": [None, 32031011],
@@ -97,6 +100,7 @@ def cn_loss1():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
             },
             "start": [None, 10491131],
@@ -118,6 +122,7 @@ def cn_loss2():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.8_liLu1aycC0tPQPFmUaGXJLDs5SbPZ5",
             },
             "start": [None, 10000],
@@ -139,6 +144,7 @@ def cn_definite_number():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
             },
             "start": [143134062, 143134064],
@@ -164,6 +170,7 @@ def cx_numbers():
             "digest": loc_digest,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.8_liLu1aycC0tPQPFmUaGXJLDs5SbPZ5",
             },
             "start": 10000,
@@ -185,6 +192,7 @@ def cx_definite_ranges():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.8_liLu1aycC0tPQPFmUaGXJLDs5SbPZ5",
             },
             "start": [10000, 10005],
@@ -206,6 +214,7 @@ def cx_indefinite_ranges():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.8_liLu1aycC0tPQPFmUaGXJLDs5SbPZ5",
             },
             "start": [None, 10000],
@@ -227,6 +236,7 @@ def cx_number_indefinite():
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.8_liLu1aycC0tPQPFmUaGXJLDs5SbPZ5",
             },
             "start": 10000,
@@ -774,6 +784,7 @@ def test_to_parsed_cn_var(test_cnv_handler, cn_definite_number):
             "type": "SequenceLocation",
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "genomic",
                 "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
             },
             "start": [143134062, None],
