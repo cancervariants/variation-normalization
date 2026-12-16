@@ -868,6 +868,7 @@ protein_duplication:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
                   },
                 "type": "SequenceLocation",
@@ -893,6 +894,7 @@ protein_duplication:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
                   },
                 "type": "SequenceLocation",
@@ -914,6 +916,7 @@ protein_duplication:
                 "sequenceReference":
                   {
                     "type": "SequenceReference",
+                    "moleculeType": "protein",
                     "refgetAccession": "SQ.OWicZUhcw_9nRH2SQjawk7BAEkrUIe__",
                   },
                 "type": "SequenceLocation",

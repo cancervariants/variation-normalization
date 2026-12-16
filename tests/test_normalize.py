@@ -274,6 +274,7 @@ def protein_duplication():
             "start": 772,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
             },
             "sequence": "H",
@@ -301,6 +302,7 @@ def protein_duplication_range():
             "start": 770,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
             },
             "sequence": "NPH",
@@ -329,6 +331,7 @@ def protein_duplication_other_isoform():
             "start": 417,
             "sequenceReference": {
                 "type": "SequenceReference",
+                "moleculeType": "protein",
                 "refgetAccession": "SQ.uzxQ2slfi_E4a9-wl0vy85AUPowWjcg8",
             },
             "sequence": "EAS",
