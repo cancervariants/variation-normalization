@@ -13,6 +13,7 @@ from bioutils.exceptions import BioutilsError
 from cool_seq_tool.mappers.feature_overlap import FeatureOverlap, FeatureOverlapError
 from cool_seq_tool.schemas import Assembly, CoordinateType
 from fastapi import FastAPI, Query
+from fastapi.openapi.models import Example
 from ga4gh.vrs import __version__ as vrs_python_version
 from ga4gh.vrs import models
 from ga4gh.vrs.dataproxy import DataProxyValidationError
@@ -20,6 +21,10 @@ from hgvs.exceptions import HGVSError
 from pydantic import ValidationError
 
 from variation import __version__
+from variation.cat_vrs.canonical_allele import (
+    CanonicalAlleleService,
+    build_canonical_allele,
+)
 from variation.cat_vrs.protein_sequence_consequence import (
     ProteinSequenceConsequenceService,
     build_protein_sequence_consequence,
@@ -118,7 +123,8 @@ app = FastAPI(
 def service_info() -> ServiceInfo:
     """Return GA4GH service metadata for the Variation Normalizer.
 
-    :returns: Service metadata, including VRS and Cat-VRS specification versions.
+    :return: Service metadata, including VRS and Cat-VRS specification versions
+        and the Cat-VRS Python package version.
     """
     return ServiceInfo(
         organization=ServiceOrganization(),
@@ -138,7 +144,7 @@ translate_description = (
 )
 translate_response_description = "A  response to a validly-formed query."
 q_description = "HGVS, gnomAD VCF or Free Text description on GRCh37 or GRCh38 assembly"
-q_examples = {
+q_examples: dict[str, Example] = {
     "free_text_protein": {
         "summary": "Free text protein substitution",
         "value": "BRAF V600E",
@@ -266,6 +272,56 @@ async def normalize(
         input_assembly=input_assembly,
         baseline_copies=baseline_copies,
         copy_change=copy_change,
+    )
+
+
+@app.get(
+    "/variation/canonical_allele",
+    summary="Describe a nucleotide sequence change as a Cat-VRS Canonical Allele",
+    description=(
+        "The service normalizes the supplied expression and uses the resulting "
+        "VRS allele on a genomic or coding transcript reference sequence as the "
+        "defining allele of the Canonical Allele. "
+        "This endpoint uses the default HGVS duplication and deletion "
+        "mode."
+    ),
+    response_model_exclude_none=True,
+    tags=[Tag.MAIN],
+)
+async def canonical_allele(
+    variation: Annotated[
+        str,
+        Query(
+            description=(
+                "Genomic or transcript HGVS, genomic free-text, or gnomAD VCF expression."
+            ),
+            pattern=r"\S",
+            openapi_examples={
+                "genomic": q_examples["hgvs_genomic"],
+                "transcript": q_examples["hgvs_cdna"],
+                "gnomad": q_examples["gnomad_vcf"],
+            },
+        ),
+    ],
+    input_assembly: Annotated[
+        Literal[ClinVarAssembly.GRCH37, ClinVarAssembly.GRCH38] | None,
+        Query(
+            description=(
+                "Assembly for genomic free text and gnomAD VCF. HGVS uses its accession."
+            ),
+        ),
+    ] = None,
+) -> CanonicalAlleleService:
+    """Construct the category defined by the normalized nucleotide allele.
+
+    :param variation: One nonblank genomic or transcript HGVS, genomic free-text,
+        or gnomAD VCF expression.
+    :param input_assembly: Assembly for genomic free text or gnomAD VCF.
+        Accession-qualified HGVS identifies its own reference.
+    :return: Normalizer metadata, warnings, and the Canonical Allele when eligible.
+    """
+    return await build_canonical_allele(
+        variation, query_handler.normalize_handler, input_assembly
     )
 
 
