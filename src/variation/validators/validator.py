@@ -20,6 +20,7 @@ from variation.schemas.classification_response_schema import (
     Nomenclature,
     ProteinDeletionClassification,
     ProteinDelInsClassification,
+    ProteinDuplicationClassification,
     ProteinInsertionClassification,
     ProteinReferenceAgreeClassification,
     ProteinStopGainClassification,
@@ -259,6 +260,7 @@ class Validator(ABC):
         self,
         classification: ProteinDelInsClassification
         | ProteinDeletionClassification
+        | ProteinDuplicationClassification
         | ProteinInsertionClassification
         | ProteinReferenceAgreeClassification
         | ProteinStopGainClassification

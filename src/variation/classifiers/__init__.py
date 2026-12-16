@@ -18,6 +18,7 @@ from .gnomad_vcf_classifier import GnomadVcfClassifier
 from .hgvs_classifier import HgvsClassifier
 from .protein_deletion_classifier import ProteinDeletionClassifier
 from .protein_delins_classifier import ProteinDelInsClassifier
+from .protein_duplication_classifier import ProteinDuplicationClassifier
 from .protein_insertion_classifier import ProteinInsertionClassifier
 from .protein_reference_agree import ProteinReferenceAgreeClassifier
 from .protein_stop_gain_classifier import ProteinStopGainClassifier
@@ -42,6 +43,7 @@ __all__ = [
     "HgvsClassifier",
     "ProteinDelInsClassifier",
     "ProteinDeletionClassifier",
+    "ProteinDuplicationClassifier",
     "ProteinInsertionClassifier",
     "ProteinReferenceAgreeClassifier",
     "ProteinStopGainClassifier",

@@ -16,6 +16,7 @@ from .gnomad_vcf import GnomadVCF
 from .hgvs import HGVS
 from .protein_deletion import ProteinDeletion
 from .protein_delins import ProteinDelIns
+from .protein_duplication import ProteinDuplication
 from .protein_frameshift import ProteinFrameshift
 from .protein_insertion import ProteinInsertion
 from .protein_reference_agree import ProteinReferenceAgree
@@ -38,6 +39,7 @@ __all__ = [
     "GnomadVCF",
     "ProteinDelIns",
     "ProteinDeletion",
+    "ProteinDuplication",
     "ProteinFrameshift",
     "ProteinInsertion",
     "ProteinReferenceAgree",
