@@ -25,6 +25,7 @@ from variation.schemas.token_response_schema import (
     HgvsToken,
     ProteinDeletionToken,
     ProteinDelInsToken,
+    ProteinDuplicationToken,
     ProteinFrameshiftToken,
     ProteinInsertionToken,
     ProteinReferenceAgreeToken,
@@ -48,6 +49,7 @@ from variation.tokenizers import (
     GenomicSubstitution,
     ProteinDeletion,
     ProteinDelIns,
+    ProteinDuplication,
     ProteinFrameshift,
     ProteinInsertion,
     ProteinReferenceAgree,
@@ -107,6 +109,7 @@ def test_gene_symbol(all_fixtures, test_gene_normalizer):
         ("cdna_insertion", CdnaInsertion, CdnaInsertionToken),
         ("protein_frameshift", ProteinFrameshift, ProteinFrameshiftToken),
         ("genomic_insertion", GenomicInsertion, GenomicInsertionToken),
+        ("protein_duplication", ProteinDuplication, ProteinDuplicationToken),
         ("genomic_duplication", GenomicDuplication, GenomicDuplicationToken),
         (
             "genomic_duplication_ambiguous",
