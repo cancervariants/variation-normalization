@@ -36,6 +36,7 @@ cdna_substitution:
   should_match:
     - query: NM_000551.3:c.292T>C
     - query: BRAF V600E c.23T>A
+    - query: EGFR H773dup c.2319C>T
   should_not_match:
     - query: V170 (c.509F>A)
     - query: RX_:g.292TC
@@ -63,6 +64,7 @@ genomic_substitution:
 cdna_reference_agree:
   should_match:
     - query: NM_004006.2:c.123=
+    - query: EGFR H773dup c.2319=
   should_not_match:
     - query: CODING_DNA_:c.123=
     - query: g.123=
@@ -95,6 +97,7 @@ cdna_delins:
     - query: NM_000551.3:c.615delinsAA
     - query: ENST00000257290.5:c.2524_2525delinsAT
     - query: VHL L101G (c.301_302delinsGG)
+    - query: EGFR H773dup (c.2317_2319delinsCACCAC)
   should_not_match:
     - query: N_005157.6:g.1423_1424delinsGT
     - query: c.1423delinsX
@@ -151,6 +154,7 @@ cdna_deletion:
     - query: MLH1 c.1852_1854delAAG
     - query: VHL F76del (c.227_229del)
     - query: VHL T133fs (c.397del)
+    - query: EGFR H773dup (c.2317_2319del)
   should_not_match:
     - query: GENE c.1799_1800delTGinsAT
     - query: GENE c.2524_2525delinsAT
@@ -183,6 +187,7 @@ cdna_insertion:
     - query: NM_000551.3:c.230_231insTCT
     - query: NM_000551.3:c.358_359insAC
     - query: VHL D126fs (c.375_376insC)
+    - query: EGFR H773dup (c.2319_2320insCAC)
   should_not_match:
     - query: GENE 358_359insAC
     - query: accession:c.358_359insAC
@@ -210,6 +215,23 @@ genomic_deletion_ambiguous:
     - query: accession:g.(?_155980375)_(156013167_?)del
     - query: NC_000023.11:g.(?_155980375)_(156013167_?)del foo
     - query: GENE (?_31120496)_(33339477_?)del
+
+protein_duplication:
+  should_match:
+    - query: NP_005219.2:p.His773dup
+    - query: NP_005219.2:p.(His773dup)
+    - query: NP_005219.2:p.Asn771_His773dup
+    - query: EGFR H773dup
+    - query: EGFR p.His773dup
+    - query: EGFR N771_H773dup
+    - query: ERBB2 Y772_A775dup
+  should_not_match:
+    - query: fakegene g.His773dup
+    - query: GENE c.H773dup
+    - query: EGFR H773duplication
+    - query: NP_005219.2:c.His773dup
+    - query: NP_005219.2:p.(His773dup
+    - query: H773dup
 
 genomic_duplication:
   should_match:

@@ -31,6 +31,11 @@ class CdnaInsertionClassifier(Classifier):
             ],
             [
                 TokenType.GENE,
+                TokenType.PROTEIN_DUPLICATION,
+                TokenType.CDNA_INSERTION,
+            ],
+            [
+                TokenType.GENE,
                 TokenType.PROTEIN_FRAMESHIFT,
                 TokenType.CDNA_INSERTION,
             ],

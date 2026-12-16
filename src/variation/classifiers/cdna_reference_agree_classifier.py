@@ -32,6 +32,11 @@ class CdnaReferenceAgreeClassifier(Classifier):
             ],
             [
                 TokenType.GENE,
+                TokenType.PROTEIN_DUPLICATION,
+                TokenType.CDNA_REFERENCE_AGREE,
+            ],
+            [
+                TokenType.GENE,
                 TokenType.PROTEIN_FRAMESHIFT,
                 TokenType.CDNA_REFERENCE_AGREE,
             ],

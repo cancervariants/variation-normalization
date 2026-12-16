@@ -32,6 +32,7 @@ from variation.schemas.classification_response_schema import (
     Nomenclature,
     ProteinDeletionClassification,
     ProteinDelInsClassification,
+    ProteinDuplicationClassification,
     ProteinInsertionClassification,
     ProteinReferenceAgreeClassification,
     ProteinStopGainClassification,
@@ -141,6 +142,15 @@ class HgvsClassifier(Classifier):
                         else params["pos1"]
                     )
                     return ProteinDeletionClassification(**params)
+
+                if classification_type == ClassificationType.PROTEIN_DUPLICATION:
+                    params["pos0"] = int(params["pos0"])
+                    params["pos1"] = (
+                        int(params["pos1"])
+                        if params["pos1"] is not None
+                        else params["pos1"]
+                    )
+                    return ProteinDuplicationClassification(**params)
 
                 if classification_type == ClassificationType.PROTEIN_INSERTION:
                     params["pos0"] = int(params["pos0"])
