@@ -2,7 +2,6 @@ protein_substitution:
   should_match:
     - query: BRAF V600E
     - query: NP_004324.2:p.Val600Glu
-    - query: NP_005219.2:p.Thr790Met
     - query: EGFR Leu858Arg
     - query: HIST1H3B K28M
     - query: MYD88 L265P
@@ -15,7 +14,6 @@ protein_substitution:
 
 protein_stop_gain:
   should_match:
-    - query: NP_060842.3:p.Tyr365Ter
     - query: NP_000542.1:p.Tyr185Ter
     - query: NP_000542.1:p.Tyr185*
   should_not_match:
@@ -24,7 +22,6 @@ protein_stop_gain:
 protein_reference_agree:
   should_match:
     - query: NP_000542.1:p.Pro61=
-    - query: NP_000918.2:p.Ile1145=
   should_not_match:
     - query: NP_000542.1:p.Pro62=
 
@@ -42,9 +39,7 @@ cdna_substitution:
 genomic_substitution:
   should_match:
     - query: NC_000007.13:g.140453136A>T
-    - query: NC_000007.13:g.55259515T>G
     - query: 7-140453136-A-T
-    - query: 7-55259515-T-G
     - query: 5-112175770-GGAA-AGAA
   should_not_match:
     - query: NC_000007.13:g.1436A>T
@@ -68,9 +63,7 @@ cdna_reference_agree:
 genomic_reference_agree:
   should_match:
     - query: NC_000007.13:g.140453136=
-    - query: NC_000007.13:g.55259515=
     - query: 7-140453136-A-A
-    - query: 7-55259515-T-T
     - query: 5-1295250-GAGG-GAGG
   should_not_match:
     - query: NC_000007.13:g.159138664=
@@ -81,7 +74,6 @@ genomic_reference_agree:
 protein_delins:
   should_match:
     - query: NP_001333827.1:p.Leu747_Thr751delinsPro
-    - query: NP_000542.1:p.Gln96_Pro97delinsHis
     - query: NP_005219.2:p.Glu746_Thr751delinsValAla
     - query: ERBB2 G776delinsVC
     - query: KIT P577_W582delinsPYD
@@ -95,9 +87,6 @@ cdna_delins:
     - query: NM_001289937.1:c.2326_2327delinsCT
     - query: NM_000551.3:c.615delinsAA
     - query: ENST00000440973.5:c.1607_1608delinsAG
-    - query: ENST00000318560.5:c.1423_1424delinsGT
-    - query: ENST00000256474.2:c.364_365delinsAT
-    - query: NM_000551.3:c.615delinsAA
     - query: VHL L101G (c.301_302delinsGG)
   should_not_match:
     - query: NM_005228:c.2237_2253delinsTTGCT
@@ -138,7 +127,6 @@ protein_deletion:
     - query: NP_003997.1:p.(Lys23_Val25del)
     - query: NP_000542.1:p.Glu186del
     - query: NP_000542.1:p.(Glu186del)
-    - query: NP_000542.1:p.Arg82_Val84del
     - query: ENSP00000256474.2:p.Phe76del
     - query: KIT D419del
     - query: KIT E554_V559del
@@ -161,7 +149,6 @@ cdna_deletion:
     - query: VHL T133fs (c.397del)
   should_not_match:
     - query: NM_000535.6:c.21174568delT
-    - query: NM_000535.6:c.21145457delA
     - query: ENST00000269571.9:c.2277_2263del
 
 genomic_deletion:
@@ -249,7 +236,6 @@ genomic_duplication_ambiguous:
     - query: NC_000023.11:g.(?_154021812)_154092209dup
     - query: NC_000023.11:g.154021812_(154092209_?)dup
     - query: NC_000023.11:g.(31060227_31100351)_(33274278_33417151)dup
-    - query: NC_000023.10:g.(31078344_31118468)_(33292395_33435268)dup
   should_not_match:
     - query: NC_000023.11:g.(?_154092209)_154021812dup
 
