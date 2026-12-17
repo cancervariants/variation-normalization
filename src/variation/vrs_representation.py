@@ -98,6 +98,9 @@ class VRSRepresentation:
             sequenceReference=models.SequenceReference(
                 refgetAccession=refget_accession,
                 moleculeType=ANNOTATION_LAYER_TO_MOLECULE_TYPE[annotation_layer],
+                residueAlphabet=models.ResidueAlphabet.AA
+                if annotation_layer == AnnotationLayer.PROTEIN
+                else models.ResidueAlphabet.NA,
             ),
             start=start,
             end=end,

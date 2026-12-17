@@ -193,8 +193,6 @@ class Normalize(ToVRS):
         | None = None,
         baseline_copies: int | None = None,
         copy_change: models.CopyChange | None = None,
-        *,
-        annotate_sequence_reference: bool = False,
     ) -> NormalizeService:
         """Normalize a variation expression to a single VRS variation.
 
@@ -207,9 +205,6 @@ class Normalize(ToVRS):
         :param baseline_copies: Baseline copy count required for copy number count mode.
         :param copy_change: Copy change for duplications and deletions in copy number
             change mode.
-        :param annotate_sequence_reference: Set ``residueAlphabet``
-            on the allele's sequence reference using the selected translation's
-            annotation layer.
         :return: Service metadata, warnings, and the variation if normalization succeeds.
         """
         label = q.strip()
@@ -260,7 +255,6 @@ class Normalize(ToVRS):
             return NormalizeService(**params)
 
         variation = None
-        annotation_layer = None
         translation_result = None
         if validation_summary.valid_results:
             # Get translated VRS representations for valid results
@@ -311,21 +305,4 @@ class Normalize(ToVRS):
 
         params["variation"] = variation
         params["warnings"] = warnings
-        response = NormalizeService(**params)
-        vrs_variation = response.variation
-        if (
-            annotate_sequence_reference
-            and isinstance(vrs_variation, models.Allele)
-            and isinstance(vrs_variation.location, models.SequenceLocation)
-        ):
-            sequence_reference = vrs_variation.location.sequenceReference
-            if isinstance(sequence_reference, models.SequenceReference):
-                if annotation_layer == AnnotationLayer.PROTEIN:
-                    sequence_reference.residueAlphabet = models.ResidueAlphabet.AA
-                elif annotation_layer in {
-                    AnnotationLayer.CDNA,
-                    AnnotationLayer.GENOMIC,
-                }:
-                    sequence_reference.residueAlphabet = models.ResidueAlphabet.NA
-
-        return response
+        return NormalizeService(**params)
