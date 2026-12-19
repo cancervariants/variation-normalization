@@ -21,6 +21,32 @@ jobs:
           python -m pip install --upgrade "pip>=26.2.2"
           python -m pip install pipenv==2023.7.23  # pin version where --skip-lock exists
           pipenv install --skip-lock  # this is what Elastic beanstalk uses
+  test:
+    name: test py${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-suffix: tests
+
+      - name: Install dependencies
+        run: uv sync --extra tests
+
+      - name: Run the tests that need no database
+        run: uv run pytest tests/test_tokenizer.py
   lint:
     runs-on: ubuntu-latest
     steps:
