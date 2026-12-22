@@ -45,8 +45,24 @@ jobs:
       - name: Install dependencies
         run: uv sync --extra tests
 
-      - name: Run the tests that need no database
-        run: uv run pytest tests/test_tokenizer.py
+      - name: Cache the data files cool-seq-tool reads
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/data-files
+          key: data-files-${{ hashFiles('tests/data/data_files.sha256') }}
+
+      - name: Get the data files cool-seq-tool reads
+        timeout-minutes: 15
+        run: bash tests/data/get_data_files.sh "${{ runner.temp }}/data-files"
+
+      - name: Run the tests on the database recording
+        env:
+          MANE_SUMMARY_PATH: ${{ runner.temp }}/data-files/ncbi_mane_summary_1.5.txt
+          MANE_REFSEQ_GENOMIC_PATH: ${{ runner.temp }}/data-files/ncbi_mane_refseq_genomic_1.5.gff
+          LRG_REFSEQGENE_PATH: ${{ runner.temp }}/data-files/ncbi_lrg_refseqgene_20261219.tsv
+          LIFTOVER_CHAIN_37_TO_38: ${{ runner.temp }}/data-files/hg19ToHg38.over.chain
+          LIFTOVER_CHAIN_38_TO_37: ${{ runner.temp }}/data-files/hg38ToHg19.over.chain
+        run: uv run pytest tests/ --databases=replay
   lint:
     runs-on: ubuntu-latest
     steps:

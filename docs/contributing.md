@@ -94,6 +94,74 @@ Run the test suite from the repository root:
 pytest tests/
 ```
 
+## Tests and the database recording
+
+The tests ask UTA, the Gene Normalizer database and SeqRepo. Every answer they get is
+saved in `tests/data/database_recording/`, one file per database, so the tests can
+run without the databases:
+
+```shell
+pytest tests/ --databases=replay
+```
+
+Replay and recording both read cool-seq-tool's data files: the MANE summary, the MANE
+RefSeq GFF, `LRG_RefSeqGene` and the two liftover chain files. Use the ones the
+database recording was made with. This script downloads them, unpacks the committed
+`LRG_RefSeqGene` (NCBI keeps only the latest), and checks each against
+`tests/data/data_files.sha256`; delete a downloaded file that fails the check and run
+it again. CI runs it too:
+
+```shell
+tests/data/get_data_files.sh ~/variation-test-data
+export MANE_SUMMARY_PATH=~/variation-test-data/ncbi_mane_summary_1.5.txt
+export MANE_REFSEQ_GENOMIC_PATH=~/variation-test-data/ncbi_mane_refseq_genomic_1.5.gff
+export LRG_REFSEQGENE_PATH=~/variation-test-data/ncbi_lrg_refseqgene_20261219.tsv
+export LIFTOVER_CHAIN_37_TO_38=~/variation-test-data/hg19ToHg38.over.chain
+export LIFTOVER_CHAIN_38_TO_37=~/variation-test-data/hg38ToHg19.over.chain
+```
+
+A new test that asks the databases something new fails in replay, and names the
+question. With the databases running, add its answers to the database recording:
+
+```shell
+PYTHONHASHSEED=0 pytest tests/ --databases=record
+```
+
+`record` adds this run's answers and keeps the others, so one test file is enough. It
+writes nothing unless every test passes. `PYTHONHASHSEED=0` is required: the Gene
+Normalizer builds lists from sets, whose order changes with the hash seed.
+
+The `about` entry of each file names what the answers came from: the UTA schema, the
+SeqRepo snapshot, the versions of cool-seq-tool, gene-normalizer and
+biocommons.seqrepo, and the MANE and `LRG_RefSeqGene` files. When any of these
+differs, `record` refuses to mix the two and the run fails. Record the whole suite
+again, which drops the answers no test asks any more:
+
+```shell
+PYTHONHASHSEED=0 pytest tests/ --databases=rewrite
+```
+
+Commit the database recording with the test. `record` says how many recorded answers
+changed. Expect one: a UTA answer whose rows tie on the `ORDER BY`, which PostgreSQL
+returns in any order.
+
+To move to newer data files (a new MANE release, today's `LRG_RefSeqGene`, or
+liftover chain files the source replaced):
+
+1. In `tests/data/get_data_files.sh`, change the file's URL and name. For
+   `LRG_RefSeqGene`, commit the new file gzipped, with its date in the name, in place
+   of the old one, and change the name in the `gunzip` line.
+2. Run `get_data_files.sh` into an empty directory. Its check fails, but leaves the
+   unpacked files in place. Put the output of `sha256sum` on the unpacked files in
+   `tests/data/data_files.sha256`.
+3. Change the file paths in `.github/workflows/checks.yaml` and in the `export` lines
+   above, and run those lines again.
+4. With the databases running, record the whole suite again with `--databases=rewrite`.
+
+A downloaded file that keeps failing the check has been replaced at its source. Its URL
+and name stay the same: do step 2, then run the tests in replay, and record again only
+if they ask a question the database recording lacks.
+
 Format and lint the code with the project's configured Ruff version:
 
 ```shell
