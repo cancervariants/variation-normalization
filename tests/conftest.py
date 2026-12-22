@@ -9,6 +9,7 @@ from ga4gh.vrs import models
 from gene.database.dynamodb import DynamoDbDatabase
 from gene.query import QueryHandler as GeneQueryHandler
 
+from tests import database_recording
 from variation.classify import Classify
 from variation.query import QueryHandler
 from variation.schemas.normalize_response_schema import NormalizeService
@@ -26,10 +27,21 @@ def pytest_addoption(parser):
         default=False,
         help="show noisy module logs",
     )
+    parser.addoption(
+        "--databases",
+        choices=database_recording.MODES,
+        default="live",
+        help="live (the default): ask the databases. "
+        "replay: answer from the database recording, reaching no database. "
+        "record: ask the databases and add their answers to the database recording. "
+        "rewrite: as record, but the database recording keeps only this run's answers. "
+        "See tests/database_recording.py",
+    )
 
 
 def pytest_configure(config):
     """Configure pytest setup."""
+    database_recording.install(config.getoption("--databases"))
     if not config.getoption("--verbose-logs"):
         logging.getLogger("cool_seq_tool").setLevel(logging.INFO)
         logging.getLogger("boto3").setLevel(logging.ERROR)
@@ -41,6 +53,11 @@ def pytest_configure(config):
         )
         logging.getLogger("biocommons.seqrepo.fastadir.fastadir").setLevel(logging.INFO)
         logging.getLogger("asyncio").setLevel(logging.INFO)
+
+
+def pytest_sessionfinish(session):
+    """Save the database recording when this run was recording."""
+    database_recording.save(session)
 
 
 @pytest.fixture(scope="session")
