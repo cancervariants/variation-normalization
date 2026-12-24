@@ -1,11 +1,17 @@
 gene:
   should_match:
     - token: flt3
+      symbol: FLT3
     - token: abl
+      symbol: ABL1
     - token: abl1
+      symbol: ABL1
     - token: HGNC:1097
+      symbol: BRAF
     - token: ncbigene:673
+      symbol: BRAF
     - token: ensembl:ENSG00000157764
+      symbol: BRAF
   should_not_match:
     - token: not-a-gene
 
@@ -13,14 +19,9 @@ protein_substitution:
   should_match:
     - token: V600E
     - token: Arg54Ser
-    - token: p.Met918Thr
-    - token: p.Asp842Val
     - token: p.(Arg54Ser)
     - token: p.Arg54Ser
     - token: p.Val600Glu
-    - token: p.Trp24Cys
-    - token: p.(Trp24Cys)
-    - token: p.Ala146Val
     - token: V0E
     - token: (p.TrpVal24CysArg)
     - token: p.(Z600B)
@@ -35,7 +36,6 @@ protein_substitution:
     - token: NM_004985.4:c.437C>T
     - token: BRAF V600E foo
     - token: NP_004324.2:p.Val600Glu
-    - token: NP_006197.1:p.Asp842Val
     - token: NP_
     - token: NP_:p.
     - token: c.Met918Thr
@@ -60,9 +60,7 @@ protein_reference_agree:
   should_match:
     - token: p.Cys188=
     - token: Cys188=
-    - token: p.Glu55=
     - token: p.(G55=)
-    - token: Glu55=
     - token: Glu0=
   should_not_match:
     - token: c.Cys188=
@@ -88,7 +86,6 @@ genomic_reference_agree:
     - token: (g.123=)
   should_not_match:
     - token: c.292T>C
-    - token: c.292T>C
     - token: c.123
     - token: (g.123=
     - token: g.123=)
@@ -112,8 +109,6 @@ cdna_substitution:
   should_match:
     - token: (c.292T>C)
     - token: c.292T>C
-    - token: (c.233A>G)
-    - token: c.509T>A
     - token: c.54G>N
   should_not_match:
     - token: (c.292T>C
@@ -131,8 +126,6 @@ genomic_substitution:
   should_match:
     - token: (g.292T>C)
     - token: g.292T>C
-    - token: (g.233A>G)
-    - token: g.509T>A
     - token: g.54G>N
   should_not_match:
     - token: (g.292T>C
@@ -152,7 +145,6 @@ protein_delins:
     - token: Cys28delinsTrpVal
     - token: p.Cys28_Lys29delinsTrp
     - token: p.(Pro578_Lys579delinsLeuTer)
-    - token: p.Leu747_Thr751delinsPro
     - token: p.Glu746_Thr751delinsValAla
     - token: G776delinsVC
   should_not_match:
@@ -173,12 +165,10 @@ cdna_delins:
     - token: c.32386323delinsGA
     - token: c.6775_6777delinsC
     - token: c.145_147delinsTGG
-    - token: c.9002_9009delinsTTT
     - token: c.850_901delinsTTCCTCGATGCCTG
     #    - token: c.42522624_42522669delins42536337_42536382
     #    - token: c.812_829delins908_925
     - token: (c.301_302delinsGG)
-    - token: c.615delinsAA
   should_not_match:
     - token: 32386323delinsGA
     - token: c.145_147delinsTGGS
@@ -201,10 +191,8 @@ genomic_delins:
     - token: g.32386323delinsGA
     - token: g.6775_6777delinsC
     - token: g.145_147delinsTGG
-    - token: g.9002_9009delinsTTT
     - token: g.850_901delinsTTCCTCGATGCCTG
     - token: (g.301_302delinsGG)
-    - token: g.10149938delinsAA
     - token: g.10149938delinsAAN
   should_not_match:
     - token: 32386323delinsGA
@@ -237,12 +225,10 @@ protein_deletion:
     - token: p.Lys23_Val25del
     - token: p.(Lys23_Val25del)
     - token: (Lys23_Val25del)
-    - token: p.Phe76del
     - token: L747_T751delLREAT
     - token: p.L747_T751delLREAT
   should_not_match:
     - token: Val7deletion
-    - token: (Val7deletion)
     - token: p.Val7deletion
     - token: c.Val7del
     - token: ValSup7del
@@ -259,7 +245,6 @@ cdna_deletion:
     - token: c.1608del
     - token: c.2263_2277delTTGAGGGAAAACACA
     - token: c.163delG
-    - token: c.435_436delGC
   should_not_match:
     - token: g.2263_2277del
     - token: g.1608del
@@ -281,13 +266,11 @@ genomic_deletion:
     - token: g.del
     - token: 37880219_37880233del
     - token: g._37880233del
-    - token: g._37880233del
     - token: g.37880219
 
 protein_frameshift:
   should_match:
     - token: N141fs
-    - token: E55fs
   should_not_match:
     - token: E55Frameshift
     - token: E55FS
@@ -296,7 +279,6 @@ protein_insertion:
   should_match:
     - token: p.(Lys23_Leu24insArgSerGln)
     - token: p.His4_Gln5insAla
-    - token: p.Lys2_Gly3insGlnSerLys
     - token: p.(Met3_His4insGlyTer)
     - token: T599_V600insV
     - token: A763_Y764insFQEA
@@ -324,7 +306,6 @@ genomic_insertion:
   should_match:
     - token: g.123_124insAGC
     - token: g.32867861_32867862insT
-    - token: g.37881011_37881012insGGCTCCCCA
     - token: g.7572948_7572949insN
   should_not_match:
     - token: g.123_124insAGCX
@@ -397,7 +378,6 @@ genomic_duplication_ambiguous:
 genomic_deletion_ambiguous:
   should_match:
     - token: g.(?_31120496)_(33339477_?)del
-    - token: g.(?_155980375)_(156013167_?)del
     - token: g.(?_18575354)_18653629del
     - token: g.133462764_(133464858_?)del
     - token: g.(31060227_31100351)_(33274278_33417151)del

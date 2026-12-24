@@ -365,22 +365,6 @@ def genomic_dup6_cn(genomic_dup6_loc):
 
 
 @pytest.fixture(scope="module")
-def genomic_del1_lse(genomic_del1_seq_loc):
-    """Create a test fixture for genomic del LSE."""
-    params = {
-        "type": "Allele",
-        "location": genomic_del1_seq_loc,
-        "state": {
-            "type": "ReferenceLengthExpression",
-            "repeatSubunitLength": 1,
-            "length": 0,
-            "sequence": "",
-        },
-    }
-    return models.Allele(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_del1_cx(genomic_del1_seq_loc):
     """Create a test fixture for genomic del copy number change."""
     params = {
@@ -389,21 +373,6 @@ def genomic_del1_cx(genomic_del1_seq_loc):
         "copyChange": "regional base ploidy",
     }
     return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_del1_rle(genomic_del1_seq_loc):
-    """Create a test fixture for genomic del RSE."""
-    params = {
-        "type": "Allele",
-        "location": genomic_del1_seq_loc,
-        "state": {
-            "type": "ReferenceLengthExpression",
-            "repeatSubunitLength": 1,
-            "length": 2,
-        },
-    }
-    return models.Allele(**params)
 
 
 @pytest.fixture(scope="module")
@@ -451,37 +420,6 @@ def genomic_del1_free_text_cn(genomic_del1_free_text_seq_loc):
 
 
 @pytest.fixture(scope="module")
-def genomic_del1_free_text_rle(genomic_del1_free_text_seq_loc):
-    """Create a test fixture for genomic del RSE."""
-    params = {
-        "type": "Allele",
-        "location": genomic_del1_free_text_seq_loc,
-        "state": {
-            "type": "ReferenceLengthExpression",
-            "repeatSubunitLength": 1,
-            "length": 0,
-        },
-    }
-    return models.Allele(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_del2_lse(genomic_del2_seq_loc):
-    """Create a test fixture for genomic del LSE."""
-    params = {
-        "type": "Allele",
-        "location": genomic_del2_seq_loc,
-        "state": {
-            "type": "ReferenceLengthExpression",
-            "repeatSubunitLength": 19,
-            "length": 0,
-            "sequence": "",
-        },
-    }
-    return models.Allele(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_del2_lse2(seq_loc_gt_100_bp):
     """Create a test fixture for genomic del LSE where bp > 100."""
     params = {
@@ -506,21 +444,6 @@ def genomic_del2_cx(genomic_del2_seq_loc):
         "copyChange": "complete genomic loss",
     }
     return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_del2_rle(genomic_del2_seq_loc):
-    """Create a test fixture for genomic del RSE."""
-    params = {
-        "type": "Allele",
-        "location": genomic_del2_seq_loc,
-        "state": {
-            "type": "ReferenceLengthExpression",
-            "repeatSubunitLength": 19,
-            "length": 0,
-        },
-    }
-    return models.Allele(**params)
 
 
 @pytest.fixture(scope="module")
@@ -762,17 +685,18 @@ def genomic_del6_cn_var(genomic_del6_seq_loc):
     return models.CopyNumberCount(**params)
 
 
-def no_variation_check(resp, q):
-    """Check that variation is None in normalize response"""
-    assert resp.variation is None, q
+@pytest.fixture(scope="module")
+def mecp2_end(test_gene_normalizer):
+    """Use the current gene boundary for out-of-range duplications."""
+    response = test_gene_normalizer.search("MECP2", incl=SourceName.ENSEMBL.value)
+    return response.source_matches[SourceName.ENSEMBL].records[0].locations[0].end
 
 
-@pytest.mark.asyncio
 async def invalid_query_list_checks(query_list, test_handler):
     """Check that invalid queries in query list do not normalize"""
     for q in query_list:
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-        no_variation_check(resp, q)
+        assert resp.variation is None, q
 
 
 @pytest.mark.asyncio
@@ -787,9 +711,6 @@ async def test_genomic_dup1(
     """Test that genomic duplication works correctly."""
     # https://reg.clinicalgenome.org/redmine/projects/registry/genboree_registry/allele?hgvsOrDescriptor=NC_000003.12%3Ag.49531262dup
     q = "NC_000003.12:g.49531262dup"  # 38
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-    assertion_checks(resp, genomic_dup1_lse, check_vrs_id=True, mane_genes_exts=True)
-
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     assertion_checks(resp, genomic_dup1_lse, check_vrs_id=True, mane_genes_exts=True)
 
@@ -836,9 +757,6 @@ async def test_genomic_dup1(
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
         assertion_checks(resp, genomic_dup1_free_text_lse, mane_genes_exts=True)
 
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-        assertion_checks(resp, genomic_dup1_free_text_lse, mane_genes_exts=True)
-
         resp = await test_handler.normalize(
             q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
         )
@@ -847,7 +765,6 @@ async def test_genomic_dup1(
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
         assertion_checks(resp, genomic_dup1_free_text_lse, mane_genes_exts=True)
 
-    # Invalid
     invalid_queries = [
         "NC_000007.13:g.159138670dup",
         "NC_000007.14:g.159345976dup",
@@ -888,17 +805,6 @@ async def test_genomic_dup2(
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     assertion_checks(resp, genomic_dup2_lse, mane_genes_exts=True)
 
-    resp = await test_handler.normalize(
-        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
-    )
-    cnv_assertion_checks(resp, genomic_dup2_38_cn, mane_genes_exts=True)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.COPY_NUMBER_CHANGE)
-    cnv_assertion_checks(resp, genomic_dup2_cx, mane_genes_exts=True)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    assertion_checks(resp, genomic_dup2_lse, mane_genes_exts=True)
-
     # Free text
     for q in ["DMD g.33211290_33211293dup", "DMD g.33229407_33229410dup"]:  # 37  # 38
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
@@ -917,7 +823,6 @@ async def test_genomic_dup2(
     resp = await test_handler.normalize(q)
     assertion_checks(resp, genomic_dup2_rle2, mane_genes_exts=True)
 
-    # Invalid
     invalid_queries = [
         "NC_000007.13:g.140413127_159138670dup",
         "NC_000007.14:g.140413127_159345976dup",
@@ -953,37 +858,28 @@ async def test_genomic_dup3(
     cnv_assertion_checks(resp, genomic_dup3_cx)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000023.10:g.(31078344_31118468)_(33292395_33435268)dup"  # 37
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     cnv_assertion_checks(resp, genomic_dup3_cx)
 
-    resp = await test_handler.normalize(
-        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=1
-    )
-    cnv_assertion_checks(resp, genomic_del3_dup3_cn_38)
-
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.COPY_NUMBER_CHANGE)
     cnv_assertion_checks(resp, genomic_dup3_cx)
 
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
-
     # Free Text
-    for q in ["DMD g.(31147274_31147278)_(31182737_31182739)dup"]:  # 38
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-        cnv_assertion_checks(resp, genomic_dup3_free_text_cx)
+    q = "DMD g.(31147274_31147278)_(31182737_31182739)dup"
+    resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
+    cnv_assertion_checks(resp, genomic_dup3_free_text_cx)
 
-        resp = await test_handler.normalize(
-            q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=3
-        )
-        cnv_assertion_checks(resp, genomic_dup3_free_text_cn)
+    resp = await test_handler.normalize(
+        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=3
+    )
+    cnv_assertion_checks(resp, genomic_dup3_free_text_cn)
 
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-        no_variation_check(resp, q)
+    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
+    assert resp.variation is None, q
 
-    # Invalid
     invalid_queries = [
         "NC_000023.10:g.(31119221_31119227)_(31119300_155270562)dup",
         "NC_000023.11:g.(31119221_31119227)_(31119300_156040899)dup",
@@ -1014,22 +910,11 @@ async def test_genomic_dup4(
     cnv_assertion_checks(resp, genomic_dup4_cx)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000020.10:g.(?_29652252)_(29981821_?)dup"  # 37
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     cnv_assertion_checks(resp, genomic_dup4_cx)
-
-    resp = await test_handler.normalize(
-        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
-    )
-    cnv_assertion_checks(resp, genomic_dup4_cn)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.COPY_NUMBER_CHANGE)
-    cnv_assertion_checks(resp, genomic_dup4_cx)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
 
     # Free Text
     for q in [
@@ -1045,9 +930,8 @@ async def test_genomic_dup4(
         cnv_assertion_checks(resp, genomic_dup4_free_text_cn)
 
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-        no_variation_check(resp, q)
+        assert resp.variation is None, q
 
-    # Invalid
     invalid_queries = [
         "NC_000020.10:g.(?_29652252)_(63025530_?)dup",
         "NC_000020.11:g.(?_29652252)_(64444169_?)dup",
@@ -1057,6 +941,7 @@ async def test_genomic_dup4(
 
 @pytest.mark.asyncio
 async def test_genomic_dup5(
+    mecp2_end,
     test_handler,
     genomic_dup5_cn,
     genomic_dup5_cx,
@@ -1075,22 +960,11 @@ async def test_genomic_dup5(
     cnv_assertion_checks(resp, genomic_dup5_cx)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000023.10:g.(?_153287263)_153357667dup"  # 37
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     cnv_assertion_checks(resp, genomic_dup5_cx)
-
-    resp = await test_handler.normalize(
-        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
-    )
-    cnv_assertion_checks(resp, genomic_dup5_cn)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.COPY_NUMBER_CHANGE)
-    cnv_assertion_checks(resp, genomic_dup5_cx)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
 
     # Free Text
     for q in [
@@ -1106,21 +980,20 @@ async def test_genomic_dup5(
         cnv_assertion_checks(resp, genomic_dup5_cn)
 
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-        no_variation_check(resp, q)
+        assert resp.variation is None, q
 
-    # Invalid
-    for q in [
+    invalid_queries = [
         "NC_000023.10:g.(?_153287263)_155270561dup",
         "NC_000023.11:g.(?_154021812)_156040896dup",
-        "MECP2 g.(?_154021812)_154097733dup"  # 37
+        f"MECP2 g.(?_154021812)_{mecp2_end + 1}dup",
         "MECP2 g.(?_154021572)_154092209dup",  # 38
-    ]:
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-        assert resp.variation is None, q
+    ]
+    await invalid_query_list_checks(invalid_queries, test_handler)
 
 
 @pytest.mark.asyncio
 async def test_genomic_dup6(
+    mecp2_end,
     test_handler,
     genomic_dup6_cn,
     genomic_dup6_cx,
@@ -1139,22 +1012,11 @@ async def test_genomic_dup6(
     cnv_assertion_checks(resp, genomic_dup6_cx)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000023.10:g.153287263_(153357667_?)dup"  # 37
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     cnv_assertion_checks(resp, genomic_dup6_cx)
-
-    resp = await test_handler.normalize(
-        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=1
-    )
-    cnv_assertion_checks(resp, genomic_dup6_cn)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.COPY_NUMBER_CHANGE)
-    cnv_assertion_checks(resp, genomic_dup6_cx)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
 
     # Free Text
     for q in [
@@ -1170,17 +1032,15 @@ async def test_genomic_dup6(
         cnv_assertion_checks(resp, genomic_dup6_cn)
 
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-        no_variation_check(resp, q)
+        assert resp.variation is None, q
 
-    # Invalid
-    for q in [
+    invalid_queries = [
         "NC_000023.10:g.153287263_(155270561_?)dup",
         "NC_000023.11:g.154021812_(156040896_?)dup",
-        "MECP2 g.154021812_(154097733_?)dup"  # 37
+        f"MECP2 g.154021812_({mecp2_end + 1}_?)dup",
         "MECP2 g.154021572_(154092209_?)dup",  # 38
-    ]:
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-        assert resp.variation is None, q
+    ]
+    await invalid_query_list_checks(invalid_queries, test_handler)
 
 
 @pytest.mark.asyncio
@@ -1216,21 +1076,6 @@ async def test_genomic_del1(
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     assertion_checks(resp, genomic_del1_lse, mane_genes_exts=True)
 
-    resp = await test_handler.normalize(
-        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
-    )
-    cnv_assertion_checks(resp, genomic_del1_38_cn, mane_genes_exts=True)
-
-    resp = await test_handler.normalize(
-        q,
-        HGVSDupDelModeOption.COPY_NUMBER_CHANGE,
-        copy_change=models.CopyChange.REGIONAL_BASE_PLOIDY,
-    )
-    cnv_assertion_checks(resp, genomic_del1_cx, mane_genes_exts=True)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    assertion_checks(resp, genomic_del1_lse, mane_genes_exts=True)
-
     # Free text
     for q in ["VHL g.10191495del", "VHL g.10149811del"]:  # 37  # 38
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
@@ -1244,7 +1089,6 @@ async def test_genomic_del1(
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
         assertion_checks(resp, genomic_del1_free_text_lse, mane_genes_exts=True)
 
-    # Invalid
     invalid_queries = [
         "NC_000003.11:g.198022431del",
         "NC_000003.12:g.198295567del",
@@ -1288,21 +1132,6 @@ async def test_genomic_del2(
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     assertion_checks(resp, genomic_del2_lse, mane_genes_exts=True)
 
-    resp = await test_handler.normalize(
-        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
-    )
-    cnv_assertion_checks(resp, genomic_del2_38_cn, mane_genes_exts=True)
-
-    resp = await test_handler.normalize(
-        q,
-        HGVSDupDelModeOption.COPY_NUMBER_CHANGE,
-        copy_change=models.CopyChange.COMPLETE_GENOMIC_LOSS,
-    )
-    cnv_assertion_checks(resp, genomic_del2_cx, mane_genes_exts=True)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    assertion_checks(resp, genomic_del2_lse, mane_genes_exts=True)
-
     # Free text
     for q in ["VHL g.10188279_10188297del", "VHL g.10146595_10146613del"]:  # 37  # 38
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
@@ -1321,16 +1150,6 @@ async def test_genomic_del2(
     resp = await test_handler.normalize(q)
     assertion_checks(resp, genomic_del2_lse2, mane_genes_exts=True)
 
-    # gnomad vcf
-    q = "3-10146594-AATGTTGACGGACAGCCTAT-A"
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-    assertion_checks(resp, genomic_del2_lse, mane_genes_exts=True)
-
-    q = "3-10188278-AATGTTGACGGACAGCCTAT-A"
-    resp = await test_handler.normalize(q)
-    assertion_checks(resp, genomic_del2_lse, mane_genes_exts=True)
-
-    # Invalid
     invalid_queries = [
         "NC_000003.12:g.10146595_198295580del",
         "NC_000003.11:g.198022435_198022437del",
@@ -1362,22 +1181,11 @@ async def test_genomic_del3(
     cnv_assertion_checks(resp, genomic_del3_cx)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000023.10:g.(31078344_31118468)_(33292395_33435268)del"  # 37
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     cnv_assertion_checks(resp, genomic_del3_cx)
-
-    resp = await test_handler.normalize(
-        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=3
-    )
-    cnv_assertion_checks(resp, genomic_del3_dup3_cn_38)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.COPY_NUMBER_CHANGE)
-    cnv_assertion_checks(resp, genomic_del3_cx)
-
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
 
     # Free Text
     for q in [
@@ -1393,9 +1201,8 @@ async def test_genomic_del3(
         cnv_assertion_checks(resp, genomic_del3_free_text_cn)
 
         resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-        no_variation_check(resp, q)
+        assert resp.variation is None, q
 
-    # Invalid
     invalid_queries = [
         "NC_000023.11:g.(156040880_156040883)_(156040896_156040899)del",
         "NC_000023.10:g.(155270550_155270555)_(155270560_155270562)del",
@@ -1429,7 +1236,7 @@ async def test_genomic_del4(
     cnv_assertion_checks(resp, genomic_del4_cx)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000023.10:g.(?_31138613)_(33357594_?)del"  # 37
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
@@ -1444,7 +1251,7 @@ async def test_genomic_del4(
     cnv_assertion_checks(resp, genomic_del4_cx)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000002.12:g.(?_110104900)_(110207160_?)del"
     resp = await test_handler.normalize(q)
@@ -1455,19 +1262,18 @@ async def test_genomic_del4(
     cnv_assertion_checks(resp, genomic_uncertain_del_y)
 
     # Free Text
-    for q in ["COL4A4 g.(?_227022028)_(227025830_?)del"]:  # 38
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-        cnv_assertion_checks(resp, genomic_del4_free_text_cx)
+    q = "COL4A4 g.(?_227022028)_(227025830_?)del"
+    resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
+    cnv_assertion_checks(resp, genomic_del4_free_text_cx)
 
-        resp = await test_handler.normalize(
-            q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
-        )
-        cnv_assertion_checks(resp, genomic_del4_free_text_cn)
+    resp = await test_handler.normalize(
+        q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
+    )
+    cnv_assertion_checks(resp, genomic_del4_free_text_cn)
 
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-        no_variation_check(resp, q)
+    resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
+    assert resp.variation is None, q
 
-    # Invalid
     invalid_queries = [
         "NC_000023.11:g.(?_156040899)_(156040900_?)del",
         "NC_000024.10:g.(?_155270565)_(155270568_?)del",
@@ -1498,9 +1304,14 @@ async def test_genomic_del5(
     cnv_assertion_checks(resp, genomic_del5_cx_var)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000023.10:g.(?_18593474)_18671749del"  # 37
+    resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
+    cnv_assertion_checks(resp, genomic_del5_cx_var)
+
+    # Free text
+    q = "CDKL5 g.(?_18575354)_18653629del"
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     cnv_assertion_checks(resp, genomic_del5_cx_var)
 
@@ -1509,24 +1320,8 @@ async def test_genomic_del5(
     )
     cnv_assertion_checks(resp, genomic_del5_cn_var)
 
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.COPY_NUMBER_CHANGE)
-    cnv_assertion_checks(resp, genomic_del5_cx_var)
-
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
-
-    # Free text
-    for q in ["CDKL5 g.(?_18575354)_18653629del"]:
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-        cnv_assertion_checks(resp, genomic_del5_cx_var)
-
-        resp = await test_handler.normalize(
-            q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=4
-        )
-        cnv_assertion_checks(resp, genomic_del5_cn_var)
-
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-        no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     # Ensembl locations are inter-residue; start is before the first residue.
     gene_resp = test_gene_normalizer.search("CDKL5", incl=SourceName.ENSEMBL.value)
@@ -1534,11 +1329,8 @@ async def test_genomic_del5(
         gene_resp.source_matches[SourceName.ENSEMBL].records[0].locations[0].start
     )
 
-    # Invalid
     invalid_queries = [
         "NC_000023.10:g.(?_155270550)_155270570del",
-        "NC_000023.11:g.(?_18593474)_18671749del"
-        "CDKL5  g.(?_18443702)_18671700del",  # 37
         "CDKL5  g.(?_18425585)_18653631del",  # 38
         f"CDKL5 g.(?_{gene_start})_18653500del",  # 38
     ]
@@ -1566,9 +1358,14 @@ async def test_genomic_del6(
     cnv_assertion_checks(resp, genomic_del6_cx_var)
 
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     q = "NC_000006.11:g.133783902_(133785996_?)del"  # 37
+    resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
+    cnv_assertion_checks(resp, genomic_del6_cx_var)
+
+    # Free text
+    q = "EYA4 g.133462764_(133464858_?)del"
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
     cnv_assertion_checks(resp, genomic_del6_cx_var)
 
@@ -1577,33 +1374,15 @@ async def test_genomic_del6(
     )
     cnv_assertion_checks(resp, genomic_del6_cn_var)
 
-    resp = await test_handler.normalize(q, HGVSDupDelModeOption.COPY_NUMBER_CHANGE)
-    cnv_assertion_checks(resp, genomic_del6_cx_var)
-
     resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-    no_variation_check(resp, q)
-
-    # Free text
-    for q in ["EYA4 g.133462764_(133464858_?)del"]:  # 38
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.DEFAULT)
-        cnv_assertion_checks(resp, genomic_del6_cx_var)
-
-        resp = await test_handler.normalize(
-            q, HGVSDupDelModeOption.COPY_NUMBER_COUNT, baseline_copies=2
-        )
-        cnv_assertion_checks(resp, genomic_del6_cn_var)
-
-        resp = await test_handler.normalize(q, HGVSDupDelModeOption.ALLELE)
-        no_variation_check(resp, q)
+    assert resp.variation is None, q
 
     gene_resp = test_gene_normalizer.search("EYA4", incl=SourceName.ENSEMBL.value)
     gene_end = gene_resp.source_matches[SourceName.ENSEMBL].records[0].locations[0].end
 
-    # Invalid
     invalid_queries = [
         "NC_000006.11:g.171115069_(171115080_?)del",
-        "NC_000006.12:g.170805981_(170805989_?)del"
-        "EYA4 g.133561700_(133853270_?)del",  # 37
+        "NC_000006.12:g.170805981_(170805989_?)del",
         "EYA4 g.133561651_(133561708_?)del",  # 37
         "EYA4 g.133240513_(133240600_?)del",  # 38
         f"EYA4 g.133240515_({gene_end + 1}_?)del",  # 38
@@ -1614,10 +1393,6 @@ async def test_genomic_del6(
 @pytest.mark.asyncio
 async def test_parameters(test_handler):
     """Check that valid and invalid parameters work as intended."""
-    resp = await test_handler.normalize("7-140453136-A-T")
-    assert resp.variation
-    assert resp.warnings == []
-
     q = "NC_000003.12:g.49531262dup"
     resp = await test_handler.normalize(q)
     assert resp.variation

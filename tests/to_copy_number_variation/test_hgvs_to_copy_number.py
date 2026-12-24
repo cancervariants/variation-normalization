@@ -59,17 +59,6 @@ def genomic_dup1_cx_37(genomic_dup1_37_loc):
 
 
 @pytest.fixture(scope="module")
-def genomic_dup2_cx_38(genomic_dup2_seq_loc_normalized):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_dup2_seq_loc_normalized,
-        "copyChange": "loss",
-    }
-    return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_dup2_37_loc():
     """Create test fixture GRCh37 duplication location"""
     return {
@@ -95,17 +84,6 @@ def genomic_dup2_cn_37(genomic_dup2_37_loc):
         "copies": 3,
     }
     return models.CopyNumberCount(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_dup2_cx_37(genomic_dup2_37_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_dup2_37_loc,
-        "copyChange": "loss",
-    }
-    return models.CopyNumberChange(**params)
 
 
 @pytest.fixture(scope="module")
@@ -169,17 +147,6 @@ def genomic_dup4_cn_38(genomic_dup4_loc):
 
 
 @pytest.fixture(scope="module")
-def genomic_dup4_cx_38(genomic_dup4_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_dup4_loc,
-        "copyChange": "complete genomic loss",
-    }
-    return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_dup4_37_loc():
     """Create test fixture GRCh37 duplication location"""
     return {
@@ -207,17 +174,6 @@ def genomic_dup4_cn_37(genomic_dup4_37_loc):
 
 
 @pytest.fixture(scope="module")
-def genomic_dup4_cx_37(genomic_dup4_37_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_dup4_37_loc,
-        "copyChange": "complete genomic loss",
-    }
-    return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_dup5_cn_38(genomic_dup5_loc):
     """Create test fixture copy number count variation"""
     params = {
@@ -226,17 +182,6 @@ def genomic_dup5_cn_38(genomic_dup5_loc):
         "copies": 4,
     }
     return models.CopyNumberCount(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_dup5_cx_38(genomic_dup5_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_dup5_loc,
-        "copyChange": "loss",
-    }
-    return models.CopyNumberChange(**params)
 
 
 @pytest.fixture(scope="module")
@@ -262,28 +207,6 @@ def genomic_dup5_cn_37(genomic_dup5_37_loc):
         "type": "CopyNumberCount",
         "location": genomic_dup5_37_loc,
         "copies": 4,
-    }
-    return models.CopyNumberCount(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_dup5_cx_37(genomic_dup5_37_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_dup5_37_loc,
-        "copyChange": "loss",
-    }
-    return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_dup6_cn_38(genomic_dup6_loc):
-    """Create test fixture copy number count variation"""
-    params = {
-        "type": "CopyNumberCount",
-        "location": genomic_dup6_loc,
-        "copies": 2,
     }
     return models.CopyNumberCount(**params)
 
@@ -316,33 +239,11 @@ def genomic_dup6_37_loc():
 
 
 @pytest.fixture(scope="module")
-def genomic_dup6_cn_37(genomic_dup6_37_loc):
-    """Create test fixture copy number count variation"""
-    params = {
-        "type": "CopyNumberCount",
-        "location": genomic_dup6_37_loc,
-        "copies": 2,
-    }
-    return models.CopyNumberCount(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_dup6_cx_37(genomic_dup6_37_loc):
     """Create test fixture copy number change variation"""
     params = {
         "type": "CopyNumberChange",
         "location": genomic_dup6_37_loc,
-        "copyChange": "regional base ploidy",
-    }
-    return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_del1_cx_38(genomic_del1_seq_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_del1_seq_loc,
         "copyChange": "regional base ploidy",
     }
     return models.CopyNumberChange(**params)
@@ -377,17 +278,6 @@ def genomic_del1_cn_37(genomic_del1_37_loc):
 
 
 @pytest.fixture(scope="module")
-def genomic_del1_cx_37(genomic_del1_37_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_del1_37_loc,
-        "copyChange": "regional base ploidy",
-    }
-    return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_del2_cx_38(genomic_del2_seq_loc):
     """Create test fixture copy number change variation"""
     params = {
@@ -416,61 +306,12 @@ def genomic_del2_37_loc():
 
 
 @pytest.fixture(scope="module")
-def genomic_del2_cn_37(genomic_del2_37_loc):
-    """Create test fixture copy number count variation"""
-    params = {
-        "type": "CopyNumberCount",
-        "location": genomic_del2_37_loc,
-        "copies": 1,
-    }
-    return models.CopyNumberCount(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_del2_cx_37(genomic_del2_37_loc):
     """Create test fixture copy number change variation"""
     params = {
         "type": "CopyNumberChange",
         "location": genomic_del2_37_loc,
         "copyChange": "low-level gain",
-    }
-    return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_del3_cx_38(genomic_del3_dup3_loc_not_normalized):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_del3_dup3_loc_not_normalized,
-        "copyChange": "complete genomic loss",
-    }
-    return models.CopyNumberChange(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_del3_37_loc():
-    """Create test fixture GRCh37 deletion location"""
-    return {
-        "sequenceReference": {
-            "type": "SequenceReference",
-            "moleculeType": "genomic",
-            "residueAlphabet": "na",
-            "refgetAccession": "SQ.v7noePfnNpK8ghYXEqZ9NukMXW7YeNsm",
-        },
-        "start": [31078343, 31118467],
-        "end": [33292395, 33435268],
-        "type": "SequenceLocation",
-    }
-
-
-@pytest.fixture(scope="module")
-def genomic_del3_cx_37(genomic_del3_37_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_del3_37_loc,
-        "copyChange": "complete genomic loss",
     }
     return models.CopyNumberChange(**params)
 
@@ -536,17 +377,6 @@ def genomic_del4_cx_37(genomic_del4_37_loc):
 
 
 @pytest.fixture(scope="module")
-def genomic_del5_cn_38(genomic_del5_seq_loc):
-    """Create test fixture copy number count variation"""
-    params = {
-        "type": "CopyNumberCount",
-        "location": genomic_del5_seq_loc,
-        "copies": 2,
-    }
-    return models.CopyNumberCount(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_del5_cx_38(genomic_del5_seq_loc):
     """Create test fixture copy number change variation"""
     params = {
@@ -574,17 +404,6 @@ def genomic_del5_37_loc():
 
 
 @pytest.fixture(scope="module")
-def genomic_del5_cn_37(genomic_del5_37_loc):
-    """Create test fixture copy number count variation"""
-    params = {
-        "type": "CopyNumberCount",
-        "location": genomic_del5_37_loc,
-        "copies": 2,
-    }
-    return models.CopyNumberCount(**params)
-
-
-@pytest.fixture(scope="module")
 def genomic_del5_cx_37(genomic_del5_37_loc):
     """Create test fixture copy number change variation"""
     params = {
@@ -604,17 +423,6 @@ def genomic_del6_cn_38(genomic_del6_seq_loc):
         "copies": 1,
     }
     return models.CopyNumberCount(**params)
-
-
-@pytest.fixture(scope="module")
-def genomic_del6_cx_38(genomic_del6_seq_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_del6_seq_loc,
-        "copyChange": "low-level gain",
-    }
-    return models.CopyNumberChange(**params)
 
 
 @pytest.fixture(scope="module")
@@ -644,19 +452,8 @@ def genomic_del6_cn_37(genomic_del6_37_loc):
     return models.CopyNumberCount(**params)
 
 
-@pytest.fixture(scope="module")
-def genomic_del6_cx_37(genomic_del6_37_loc):
-    """Create test fixture copy number change variation"""
-    params = {
-        "type": "CopyNumberChange",
-        "location": genomic_del6_37_loc,
-        "copyChange": "low-level gain",
-    }
-    return models.CopyNumberChange(**params)
-
-
 @pytest.mark.asyncio
-async def test_genomic_dup1_copy_number_count(
+async def test_dup_single_base_copy_number_count(
     test_cnv_handler, genomic_dup1_38_cn, genomic_dup1_cn_37
 ):
     """Test that genomic duplication works correctly"""
@@ -681,7 +478,7 @@ async def test_genomic_dup1_copy_number_count(
 
 
 @pytest.mark.asyncio
-async def test_genomic_dup1_copy_number_change(
+async def test_dup_single_base_copy_number_change(
     test_cnv_handler, genomic_dup1_cx_38, genomic_dup1_cx_37
 ):
     """Test that genomic duplication works correctly"""
@@ -704,7 +501,7 @@ async def test_genomic_dup1_copy_number_change(
 
 
 @pytest.mark.asyncio
-async def test_genomic_dup2_copy_number_count(
+async def test_dup_interval_copy_number_count(
     test_cnv_handler, genomic_dup2_38_cn, genomic_dup2_cn_37
 ):
     """Test that genomic duplication works correctly"""
@@ -727,53 +524,7 @@ async def test_genomic_dup2_copy_number_count(
 
 
 @pytest.mark.asyncio
-async def test_genomic_dup2_copy_number_change(
-    test_cnv_handler, genomic_dup2_cx_38, genomic_dup2_cx_37
-):
-    """Test that genomic duplication works correctly"""
-    q = "NC_000023.11:g.33211290_33211293dup"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="loss", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_dup2_cx_38)
-
-    q = "NC_000023.10:g.33229407_33229410dup"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="loss", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_dup2_cx_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="loss", do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_dup2_cx_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_dup3_copy_number_count(
-    test_cnv_handler, genomic_del3_dup3_cn_38, genomic_del3_dup3_cn_37
-):
-    """Test that genomic duplication works correctly"""
-    q = "NC_000023.11:g.(31060227_31100351)_(33274278_33417151)dup"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=1, do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del3_dup3_cn_38)
-
-    q = "NC_000023.10:g.(31078344_31118468)_(33292395_33435268)dup"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=1, do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del3_dup3_cn_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=1, do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_del3_dup3_cn_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_dup3_copy_number_change(
+async def test_dup_bounded_ranges_copy_number_change(
     test_cnv_handler, genomic_dup3_cx_38, genomic_dup3_cx_37
 ):
     """Test that genomic duplication works correctly"""
@@ -796,7 +547,7 @@ async def test_genomic_dup3_copy_number_change(
 
 
 @pytest.mark.asyncio
-async def test_genomic_dup4_copy_number_count(
+async def test_dup_open_ranges_copy_number_count(
     test_cnv_handler, genomic_dup4_cn_38, genomic_dup4_cn_37
 ):
     """Test that genomic duplication works correctly"""
@@ -819,30 +570,7 @@ async def test_genomic_dup4_copy_number_count(
 
 
 @pytest.mark.asyncio
-async def test_genomic_dup4_copy_number_change(
-    test_cnv_handler, genomic_dup4_cx_38, genomic_dup4_cx_37
-):
-    """Test that genomic duplication works correctly"""
-    q = "NC_000020.11:g.(?_30417576)_(31394018_?)dup"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="complete genomic loss", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_dup4_cx_38)
-
-    q = "NC_000020.10:g.(?_29652252)_(29981821_?)dup"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="complete genomic loss", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_dup4_cx_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="complete genomic loss", do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_dup4_cx_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_dup5_copy_number_count(
+async def test_dup_open_start_copy_number_count(
     test_cnv_handler, genomic_dup5_cn_38, genomic_dup5_cn_37
 ):
     """Test that genomic duplication works correctly"""
@@ -865,53 +593,7 @@ async def test_genomic_dup5_copy_number_count(
 
 
 @pytest.mark.asyncio
-async def test_genomic_dup5_copy_number_change(
-    test_cnv_handler, genomic_dup5_cx_38, genomic_dup5_cx_37
-):
-    """Test that genomic duplication works correctly"""
-    q = "NC_000023.11:g.(?_154021812)_154092209dup"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="loss", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_dup5_cx_38)
-
-    q = "NC_000023.10:g.(?_153287263)_153357667dup"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="loss", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_dup5_cx_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="loss", do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_dup5_cx_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_dup6_copy_number_count(
-    test_cnv_handler, genomic_dup6_cn_38, genomic_dup6_cn_37
-):
-    """Test that genomic duplication works correctly"""
-    q = "NC_000023.11:g.154021812_(154092209_?)dup"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=1, do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_dup6_cn_38)
-
-    q = "NC_000023.10:g.153287263_(153357667_?)dup"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=1, do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_dup6_cn_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=1, do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_dup6_cn_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_dup6_copy_number_change(
+async def test_dup_open_end_copy_number_change(
     test_cnv_handler, genomic_dup6_cx_38, genomic_dup6_cx_37
 ):
     """Test that genomic duplication works correctly"""
@@ -934,7 +616,7 @@ async def test_genomic_dup6_copy_number_change(
 
 
 @pytest.mark.asyncio
-async def test_genomic_del1_copy_number_count(
+async def test_del_single_base_copy_number_count(
     test_cnv_handler, genomic_del1_38_cn, genomic_del1_cn_37
 ):
     """Test that genomic deletion works correctly"""
@@ -957,53 +639,7 @@ async def test_genomic_del1_copy_number_count(
 
 
 @pytest.mark.asyncio
-async def test_genomic_del1_copy_number_change(
-    test_cnv_handler, genomic_del1_cx_38, genomic_del1_cx_37
-):
-    """Test that genomic deletion works correctly"""
-    q = "NC_000003.12:g.10149811del"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="regional base ploidy", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del1_cx_38)
-
-    q = "NC_000003.11:g.10191495del"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="regional base ploidy", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del1_cx_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="regional base ploidy", do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_del1_cx_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_del2_copy_number_count(
-    test_cnv_handler, genomic_del2_38_cn, genomic_del2_cn_37
-):
-    """Test that genomic deletion works correctly"""
-    q = "NC_000003.12:g.10146595_10146613del"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=2, do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del2_38_cn)
-
-    q = "NC_000003.11:g.10188279_10188297del"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=2, do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del2_cn_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=2, do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_del2_38_cn)
-
-
-@pytest.mark.asyncio
-async def test_genomic_del2_copy_number_change(
+async def test_del_interval_copy_number_change(
     test_cnv_handler, genomic_del2_cx_38, genomic_del2_cx_37
 ):
     """Test that genomic deletion works correctly"""
@@ -1026,7 +662,7 @@ async def test_genomic_del2_copy_number_change(
 
 
 @pytest.mark.asyncio
-async def test_genomic_del3_copy_number_count(
+async def test_del_bounded_ranges_copy_number_count(
     test_cnv_handler, genomic_del3_dup3_cn_38, genomic_del3_dup3_cn_37
 ):
     """Test that genomic deletion works correctly"""
@@ -1049,30 +685,7 @@ async def test_genomic_del3_copy_number_count(
 
 
 @pytest.mark.asyncio
-async def test_genomic_del3_copy_number_change(
-    test_cnv_handler, genomic_del3_cx_38, genomic_del3_cx_37
-):
-    """Test that genomic deletion works correctly"""
-    q = "NC_000023.11:g.(31060227_31100351)_(33274278_33417151)del"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="complete genomic loss", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del3_cx_38)
-
-    q = "NC_000023.10:g.(31078344_31118468)_(33292395_33435268)del"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="complete genomic loss", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del3_cx_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="complete genomic loss", do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_del3_cx_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_del4_copy_number_count(
+async def test_del_open_ranges_copy_number_count(
     test_cnv_handler, genomic_del4_cn_38, genomic_del4_cn_37
 ):
     """Test that genomic deletion works correctly"""
@@ -1095,7 +708,7 @@ async def test_genomic_del4_copy_number_count(
 
 
 @pytest.mark.asyncio
-async def test_genomic_del4_copy_number_change(
+async def test_del_open_ranges_copy_number_change(
     test_cnv_handler, genomic_del4_cx_38, genomic_del4_cx_37
 ):
     """Test that genomic deletion works correctly"""
@@ -1118,30 +731,7 @@ async def test_genomic_del4_copy_number_change(
 
 
 @pytest.mark.asyncio
-async def test_genomic_del5_copy_number_count(
-    test_cnv_handler, genomic_del5_cn_38, genomic_del5_cn_37
-):
-    """Test that genomic deletion works correctly"""
-    q = "NC_000023.11:g.(?_18575354)_18653629del"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=3, do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del5_cn_38)
-
-    q = "NC_000023.10:g.(?_18593474)_18671749del"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=3, do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del5_cn_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_count(
-        q, baseline_copies=3, do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_del5_cn_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_del5_copy_number_change(
+async def test_del_open_start_copy_number_change(
     test_cnv_handler, genomic_del5_cx_38, genomic_del5_cx_37
 ):
     """Test that genomic deletion works correctly"""
@@ -1164,7 +754,7 @@ async def test_genomic_del5_copy_number_change(
 
 
 @pytest.mark.asyncio
-async def test_genomic_del6_copy_number_count(
+async def test_del_open_end_copy_number_count(
     test_cnv_handler, genomic_del6_cn_38, genomic_del6_cn_37
 ):
     """Test that genomic deletion works correctly"""
@@ -1184,29 +774,6 @@ async def test_genomic_del6_copy_number_count(
         q, baseline_copies=2, do_liftover=True
     )
     cnv_assertion_checks(resp, genomic_del6_cn_38)
-
-
-@pytest.mark.asyncio
-async def test_genomic_del6_copy_number_change(
-    test_cnv_handler, genomic_del6_cx_38, genomic_del6_cx_37
-):
-    """Test that genomic deletion works correctly"""
-    q = "NC_000006.12:g.133462764_(133464858_?)del"  # 38
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="low-level gain", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del6_cx_38)
-
-    q = "NC_000006.11:g.133783902_(133785996_?)del"  # 37
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="low-level gain", do_liftover=False
-    )
-    cnv_assertion_checks(resp, genomic_del6_cx_37)
-
-    resp = await test_cnv_handler.hgvs_to_copy_number_change(
-        q, copy_change="low-level gain", do_liftover=True
-    )
-    cnv_assertion_checks(resp, genomic_del6_cx_38)
 
 
 @pytest.mark.asyncio

@@ -117,27 +117,6 @@ def ppp6c_r264c():
 
 
 @pytest.fixture(scope="module")
-def tp53_g262c():
-    """Create TP53 G262C test fixture."""
-    params = {
-        "location": {
-            "start": 261,
-            "end": 262,
-            "sequenceReference": {
-                "type": "SequenceReference",
-                "moleculeType": "protein",
-                "residueAlphabet": "aa",
-                "refgetAccession": "SQ.YIlmVwD0rxIqnlvb-8WujHPbR0j3WEGI",
-            },
-            "type": "SequenceLocation",
-        },
-        "state": {"sequence": "C", "type": "LiteralSequenceExpression"},
-        "type": "Allele",
-    }
-    return models.Allele(**params)
-
-
-@pytest.fixture(scope="module")
 def vhl():
     """Create VHL Tyr185Ter fixture."""
     params = {
@@ -927,6 +906,7 @@ async def test_cdna_and_genomic_substitution(
     assertion_checks(resp, braf_v600e_genomic_sub, mane_genes_exts=True)
 
     resp = await test_handler.normalize("7-140453136-A-T")  # 37
+    assert resp.warnings == []
     assertion_checks(resp, braf_v600e_genomic_sub, mane_genes_exts=True)
 
     resp = await test_handler.normalize("7-140753336-A-T")  # 38
@@ -1384,29 +1364,17 @@ async def test_no_matches(test_handler):
 @pytest.mark.asyncio
 async def test_service_meta():
     """Test that service meta info populates correctly."""
-    response = await normalize_get_response("BRAF v600e", "default")
-    service_meta = response.service_meta_
-    assert service_meta.name == "variation-normalizer"
-    assert service_meta.version
-    assert isinstance(service_meta.response_datetime, datetime)
-    assert (
-        service_meta.url == "https://github.com/cancervariants/variation-normalization"
-    )
-
-    response = await normalize_get_response("this-wont-normalize", "default")
-    service_meta = response.service_meta_
-    assert service_meta.name == "variation-normalizer"
-    assert service_meta.version
-    assert isinstance(service_meta.response_datetime, datetime)
-    assert (
-        service_meta.url == "https://github.com/cancervariants/variation-normalization"
-    )
-
-    response = await to_vrs_get_response("this-wont-normalize")
-    service_meta = response.service_meta_
-    assert service_meta.name == "variation-normalizer"
-    assert service_meta.version
-    assert isinstance(service_meta.response_datetime, datetime)
-    assert (
-        service_meta.url == "https://github.com/cancervariants/variation-normalization"
-    )
+    responses = [
+        await normalize_get_response("BRAF V600E", "default"),
+        await normalize_get_response("this-wont-normalize", "default"),
+        await to_vrs_get_response("this-wont-normalize"),
+    ]
+    for response in responses:
+        service_meta = response.service_meta_
+        assert service_meta.name == "variation-normalizer"
+        assert service_meta.version
+        assert isinstance(service_meta.response_datetime, datetime)
+        assert (
+            service_meta.url
+            == "https://github.com/cancervariants/variation-normalization"
+        )
