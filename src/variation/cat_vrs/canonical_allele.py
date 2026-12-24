@@ -104,9 +104,7 @@ async def build_canonical_allele(
         defining allele has a genomic or mRNA reference and a nucleotide alphabet.
     """
     expression = variation.strip()
-    normalized = await normalizer.normalize(
-        expression, input_assembly=input_assembly, annotate_sequence_reference=True
-    )
+    normalized = await normalizer.normalize(expression, input_assembly=input_assembly)
     response = CanonicalAlleleService(
         warnings=normalized.warnings, service_meta_=normalized.service_meta_
     )

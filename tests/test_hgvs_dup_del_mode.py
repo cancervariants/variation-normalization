@@ -54,6 +54,7 @@ def genomic_dup1_free_text_seq_loc_normalized():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "mRNA",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.tpvbnWsfEGqip8gJQZnWJAF8-bWDUDKd",
         },
         "start": 1032,
@@ -70,6 +71,7 @@ def genomic_dup1_free_text_seq_loc_not_normalized():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "mRNA",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.tpvbnWsfEGqip8gJQZnWJAF8-bWDUDKd",
         },
         "start": 1033,
@@ -140,6 +142,7 @@ def seq_loc_gt_100_bp():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": 33211289,
@@ -171,6 +174,7 @@ def genomic_dup2_free_text_seq_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "mRNA",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.1DeZLYHMnd-smp3GDlpRxETb9_0AokO7",
         },
         "start": 256,
@@ -225,6 +229,7 @@ def genomic_dup3_free_text_subject():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": [31147273, 31147277],
@@ -284,6 +289,7 @@ def genomic_dup4_free_text_subject():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.dLZ15tNO1Ur0IcGjwc3Sdi_0A6Yf4zm7",
         },
         "start": [None, 1674441],
@@ -407,6 +413,7 @@ def genomic_del1_free_text_seq_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "mRNA",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.xBKOKptLLDr-k4hTyCetvARn16pDS_rW",
         },
         "start": 557,
@@ -523,6 +530,7 @@ def genomic_del2_free_text_seq_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "mRNA",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.xBKOKptLLDr-k4hTyCetvARn16pDS_rW",
         },
         "start": 491,
@@ -577,6 +585,7 @@ def genomic_del3_free_text_subject():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
         },
         "start": [68839264, 68839267],
@@ -636,6 +645,7 @@ def genomic_del4_free_text_subject():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "genomic",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.pnAqCRBrTsUoBghSD1yp_jXWSmlbdh4g",
         },
         "start": [None, 227022027],
@@ -674,6 +684,7 @@ def genomic_uncertain_del_2():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.pnAqCRBrTsUoBghSD1yp_jXWSmlbdh4g",
             },
             "start": [None, 110104899],
@@ -694,6 +705,7 @@ def genomic_uncertain_del_y():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.8_liLu1aycC0tPQPFmUaGXJLDs5SbPZ5",
             },
             "start": [None, 14076801],

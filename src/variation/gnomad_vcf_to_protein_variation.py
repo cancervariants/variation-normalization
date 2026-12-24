@@ -387,6 +387,7 @@ class GnomadVcfToProteinVariation:
             location=models.SequenceLocation(
                 sequenceReference=models.SequenceReference(
                     moleculeType=models.MoleculeType.PROTEIN,
+                    residueAlphabet=models.ResidueAlphabet.AA,
                     refgetAccession=ga4gh_seq_id[0].split("ga4gh:")[-1],
                 ),
                 start=aa_start_pos,

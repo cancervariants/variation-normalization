@@ -25,12 +25,9 @@ async def test_equivalent_protein_expressions(test_query_handler: QueryHandler) 
     sequence_reference = vrs_variation.location.sequenceReference
     assert isinstance(sequence_reference, models.SequenceReference)
     assert sequence_reference.moleculeType == models.MoleculeType.PROTEIN
-    assert sequence_reference.residueAlphabet is None
+    assert sequence_reference.residueAlphabet == models.ResidueAlphabet.AA
 
     expected_allele = vrs_variation.model_dump(mode="json", exclude_none=True)
-    expected_allele["location"]["sequenceReference"].update(
-        moleculeType="protein", residueAlphabet="aa"
-    )
 
     for expression in ("BRAF V600E", "NP_004324.2:p.Val600Glu"):
         response = await build_protein_sequence_consequence(expression, normalizer)
@@ -59,9 +56,6 @@ async def test_protein_sequence_consequence_endpoint(braf_v600e: models.Allele) 
     """Serialize the defining protein allele and omit members."""
     expression = "BRAF V600E"
     expected_allele = braf_v600e.model_dump(mode="json", exclude_none=True)
-    expected_allele["location"]["sequenceReference"].update(
-        moleculeType="protein", residueAlphabet="aa"
-    )
 
     async with AsyncClient(
         transport=ASGITransport(app=app), base_url="http://test"

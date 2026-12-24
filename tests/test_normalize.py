@@ -28,6 +28,7 @@ def dis3_p63a():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.mlWsxfPKINN3o300stAI8oqN5U7P6kEu",
             },
             "sequence": "P",
@@ -49,6 +50,7 @@ def h3c2_k28m():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.oSor6wOA2uEwGwU7mqPtPVXs5kE1ej4r",
             },
             "sequence": "K",
@@ -72,6 +74,7 @@ def myd88_l252p():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.uLrM2weUvIG4D3QPvxVk9LtV1iDfocak",
             },
             "sequence": "L",
@@ -101,6 +104,7 @@ def ppp6c_r264c():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.W8G3X5zEB88ZPZSMok-betrOAhOIy842",
             },
             "sequence": "R",
@@ -122,6 +126,7 @@ def tp53_g262c():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.YIlmVwD0rxIqnlvb-8WujHPbR0j3WEGI",
             },
             "type": "SequenceLocation",
@@ -142,6 +147,7 @@ def vhl():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.z-Oa0pZkJ6GHJHOYM7h5mY_umc0SJzTu",
             },
             "sequence": "Y",
@@ -163,6 +169,7 @@ def nm_004448_cdna_delins():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "mRNA",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.y9b4LVMiCXpZxOg9Xt1NwRtssA03MwWM",
             },
             "sequence": "GG",
@@ -184,6 +191,7 @@ def nm_000551():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "mRNA",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.xBKOKptLLDr-k4hTyCetvARn16pDS_rW",
             },
             "sequence": "C",
@@ -204,6 +212,7 @@ def braf_cdna_seq_loc():
         "sequenceReference": {
             "type": "SequenceReference",
             "moleculeType": "mRNA",
+            "residueAlphabet": "na",
             "refgetAccession": "SQ.aKMPEJgmlZXt_F6gRY5cUG3THH2n-GUa",
         },
         "sequence": "T",
@@ -248,6 +257,7 @@ def protein_delins():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
             },
             "sequence": "LREAT",
@@ -275,6 +285,7 @@ def protein_duplication():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
             },
             "sequence": "H",
@@ -303,6 +314,7 @@ def protein_duplication_range():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.vyo55F6mA6n2LgN4cagcdRzOuh38V4mE",
             },
             "sequence": "NPH",
@@ -332,6 +344,7 @@ def protein_duplication_other_isoform():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "protein",
+                "residueAlphabet": "aa",
                 "refgetAccession": "SQ.uzxQ2slfi_E4a9-wl0vy85AUPowWjcg8",
             },
             "sequence": "EAS",
@@ -360,6 +373,7 @@ def cdna_deletion():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "mRNA",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.y9b4LVMiCXpZxOg9Xt1NwRtssA03MwWM",
             },
             "sequence": "TTGAGGGAAAACACAT",
@@ -388,6 +402,7 @@ def genomic_deletion():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
             },
             "sequence": "CTCT",
@@ -414,6 +429,7 @@ def cdna_insertion():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "mRNA",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.7_mlQyDN-uWH0RlxTQFvFEv6ykd2D-xF",
             },
             "type": "SequenceLocation",
@@ -434,6 +450,7 @@ def genomic_insertion():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "mRNA",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.y9b4LVMiCXpZxOg9Xt1NwRtssA03MwWM",
             },
             "sequence": "TACGTGATGGCT",
@@ -460,6 +477,7 @@ def genomic_substitution():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "mRNA",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.d_QsP29RWJi6bac7GOC9cJ9AO7s_HUMN",
             },
             "sequence": "C",
@@ -481,6 +499,7 @@ def gnomad_vcf_genomic_sub_mnv():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.aUiQCzCPZ2d0csHbMSbh2NzInhonSXwI",
             },
             "sequence": "G",
@@ -502,6 +521,7 @@ def gnomad_vcf_genomic_sub_input_assembly37():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
             },
             "sequence": "T",
@@ -523,6 +543,7 @@ def gnomad_vcf_genomic_sub_input_assembly38():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
             },
             "sequence": "T",
@@ -544,6 +565,7 @@ def free_text_genomic_sub_input_assembly():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "mRNA",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.xBKOKptLLDr-k4hTyCetvARn16pDS_rW",
             },
             "sequence": "T",
@@ -565,6 +587,7 @@ def genomic_sub_grch38():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
             },
             "sequence": "C",
@@ -586,6 +609,7 @@ def grch38_braf_genom_reference_agree():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
             },
             "sequence": "A",
@@ -612,6 +636,7 @@ def grch38_genomic_delins1():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
             },
             "sequence": "CA",
@@ -633,6 +658,7 @@ def grch38_genomic_delins2():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
             },
             "sequence": "C",
@@ -654,6 +680,7 @@ def genomic_delins_gene():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "mRNA",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.aKMPEJgmlZXt_F6gRY5cUG3THH2n-GUa",
             },
             "sequence": "TG",
@@ -679,6 +706,7 @@ def gnomad_vcf_genomic_delins1():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.Zu7h9AggXxhTaGVsy7h_EZSChSZGcmgX",
             },
             "sequence": "AAAAGCTTTA",
@@ -700,6 +728,7 @@ def gnomad_vcf_genomic_delins2():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.yC_0RBj3fgBlvgyAuycbzdubtLxq-rE0",
             },
             "sequence": "AG",
@@ -721,6 +750,7 @@ def gnomad_vcf_genomic_delins3():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.w0WZEvgJF0zf_P4yyTzjjv9oW1z61HHP",
             },
             "sequence": "GG",
@@ -745,6 +775,7 @@ def gnomad_vcf_genomic_delins4():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.Ya6Rs7DHhDeg7YaOSg1EoNi3U_nQ9SvO",
             },
             "sequence": "CCC",
@@ -771,6 +802,7 @@ def gnomad_vcf_genomic_delins5():
             "sequenceReference": {
                 "type": "SequenceReference",
                 "moleculeType": "genomic",
+                "residueAlphabet": "na",
                 "refgetAccession": "SQ.dLZ15tNO1Ur0IcGjwc3Sdi_0A6Yf4zm7",
             },
             "start": 7675139,

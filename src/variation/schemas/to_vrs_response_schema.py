@@ -36,6 +36,7 @@ class ToVRSService(BaseModel):
                             "sequenceReference": {
                                 "type": "SequenceReference",
                                 "moleculeType": "protein",
+                                "residueAlphabet": "aa",
                                 "refgetAccession": "SQ.ZJwurRo2HLY018wghYjDKSfIlEH0Y8At",
                             },
                             "type": "SequenceLocation",
@@ -54,6 +55,7 @@ class ToVRSService(BaseModel):
                             "sequenceReference": {
                                 "type": "SequenceReference",
                                 "moleculeType": "protein",
+                                "residueAlphabet": "aa",
                                 "refgetAccession": "SQ.cQvw4UsHHRRlogxbWCB8W-mKD4AraM9y",
                             },
                             "type": "SequenceLocation",
@@ -72,6 +74,7 @@ class ToVRSService(BaseModel):
                             "sequenceReference": {
                                 "type": "SequenceReference",
                                 "moleculeType": "protein",
+                                "residueAlphabet": "aa",
                                 "refgetAccession": "SQ.lKdPZpuT-VNvRuKDjsUItNgutfWYgWQd",
                             },
                             "type": "SequenceLocation",
@@ -90,6 +93,7 @@ class ToVRSService(BaseModel):
                             "sequenceReference": {
                                 "type": "SequenceReference",
                                 "moleculeType": "protein",
+                                "residueAlphabet": "aa",
                                 "refgetAccession": "SQ.0Q-SgJX1V3seUUIu3qVUtEa55CQsGmEU",
                             },
                             "type": "SequenceLocation",

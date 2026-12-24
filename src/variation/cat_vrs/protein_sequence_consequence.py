@@ -88,9 +88,7 @@ async def build_protein_sequence_consequence(
         why a variation is ineligible, if applicable.
     """
     expression = variation.strip()
-    normalization_result = await normalizer.normalize(
-        expression, annotate_sequence_reference=True
-    )
+    normalization_result = await normalizer.normalize(expression)
 
     response = ProteinSequenceConsequenceService(
         service_meta_=normalization_result.service_meta_,

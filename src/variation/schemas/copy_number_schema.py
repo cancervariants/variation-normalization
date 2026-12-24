@@ -290,6 +290,7 @@ class ParsedToCnVarService(ServiceResponse):
                         "sequenceReference": {
                             "type": "SequenceReference",
                             "moleculeType": "genomic",
+                            "residueAlphabet": "na",
                             "refgetAccession": "SQ.S_KjnFVz-FE7M0W6yoaUDgYxLPc1jyWU",
                         },
                         "start": [None, 143134062],
@@ -351,6 +352,7 @@ class ParsedToCxVarService(ServiceResponse):
                         "sequenceReference": {
                             "type": "SequenceReference",
                             "moleculeType": "genomic",
+                            "residueAlphabet": "na",
                             "refgetAccession": "SQ.8_liLu1aycC0tPQPFmUaGXJLDs5SbPZ5",
                         },
                         "start": 10000,
@@ -408,6 +410,7 @@ class AmplificationToCxVarService(ServiceResponse):
                         "sequenceReference": {
                             "type": "SequenceReference",
                             "moleculeType": "genomic",
+                            "residueAlphabet": "na",
                             "refgetAccession": "SQ.F-LrLMe1SRpfUZHkQmvkVKFEGaoDeHul",
                         },
                         "start": 140713327,
